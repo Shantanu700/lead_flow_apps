@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { ArrowRightIcon, CalendarIcon, ChartIcon, CloseIcon, HomeIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon, UsersIcon } from "@/components/icons"
 import { Dot, openLead } from "@/components/lead"
-import { RoundButton, useTabBar } from "@/components/screen"
+import { useTabBar } from "@/components/screen"
 import { Text } from "@/components/text"
 import { get, type Page } from "@/lib/api"
 import { DOT } from "@/lib/leads"
@@ -25,25 +25,26 @@ const SCREENS = [
 ] as const
 
 /** The Dashboard's search: a pill that opens the search, and the orange button beside it. */
+/** The search lens on an orange disc, inside the bar. */
+const Lens = () => (
+  <View className="items-center justify-center rounded-full bg-primary" style={{ width: 36, height: 36 }}>
+    <SearchIcon size={18} color="#fff" />
+  </View>
+)
+
 export function SearchBar({ onOpen }: { onOpen: () => void }) {
-  const t = useTokens()
   return (
-    <View className="flex-row items-center gap-2">
-      <Pressable accessibilityRole="search" accessibilityLabel="Search leads" onPress={onOpen} style={{ height: 48 }} className="flex-1 flex-row items-center gap-3 rounded-full bg-background px-5 active:opacity-80">
-        <SearchIcon size={18} color={t["muted-foreground"]} />
-        <Text numberOfLines={1} className="flex-1 text-[15px] text-muted-foreground">
-          Search leads, go to a tab…
-        </Text>
-      </Pressable>
-      <RoundButton size={48} bg={t.primary} label="Search leads" onPress={onOpen}>
-        <SearchIcon size={18} color="#fff" />
-      </RoundButton>
-    </View>
+    <Pressable accessibilityRole="search" accessibilityLabel="Search leads" onPress={onOpen} style={{ height: 48, paddingLeft: 6 }} className="flex-row items-center gap-3 rounded-full bg-background pr-5 active:opacity-80">
+      <Lens />
+      <Text numberOfLines={1} className="flex-1 text-[15px] text-muted-foreground">
+        Search leads, go to a tab…
+      </Text>
+    </Pressable>
   )
 }
 
-/** The web's ⌘K palette on a phone: find a lead, go to a tab, add a lead or switch the theme. The orange button
- *  runs the top result. */
+/** The web's ⌘K palette on a phone: find a lead, go to a tab, add a lead or switch the theme. The orange lens
+ *  (or the keyboard's search key) runs the top result. */
 export function SearchView({ open, onClose }: { open: boolean; onClose: () => void }) {
   useEffect(() => {
     if (!open) return
@@ -138,9 +139,11 @@ function Panel({ onClose }: { onClose: () => void }) {
 
   return (
     <Animated.View entering={FadeIn.duration(FADE)} exiting={FadeOut.duration(FADE)} style={[StyleSheet.absoluteFill, { backgroundColor: t.card, paddingTop: insets.top + 10 }]}>
-      <View className="flex-row items-center gap-2 px-4">
-        <View style={{ height: 48 }} className="flex-1 flex-row items-center gap-3 rounded-full bg-background pl-5 pr-1.5">
-          <SearchIcon size={18} color={t["muted-foreground"]} />
+      <View className="px-4">
+        <View style={{ height: 48, paddingLeft: 6 }} className="flex-row items-center gap-3 rounded-full bg-background pr-1.5">
+          <Pressable accessibilityRole="button" accessibilityLabel="Open the top result" onPress={() => top?.run()} className="active:opacity-85">
+            <Lens />
+          </Pressable>
           <TextInput
             autoFocus
             value={q}
@@ -157,9 +160,6 @@ function Panel({ onClose }: { onClose: () => void }) {
             <CloseIcon size={16} />
           </Pressable>
         </View>
-        <RoundButton size={48} bg={t.primary} label="Open the top result" onPress={() => top?.run()}>
-          <SearchIcon size={18} color="#fff" />
-        </RoundButton>
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 8, paddingBottom: insets.bottom + 24 }}>
         {!shown.length && !found.isFetching && <Text className="px-4 py-8 text-center text-sm text-muted-foreground">{`Nothing matches “${query}”.`}</Text>}
