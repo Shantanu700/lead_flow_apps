@@ -20,10 +20,11 @@ then tap **Log in**.
 
 | Email | Password |
 | --- | --- |
-| [demo email — to be supplied] | [demo password — to be supplied] |
+| `demo@example.com` | `demo1234` |
 
 Leads are one list shared by the whole team, so what you change there others will see. For an account of your own,
-pick **Register**: on the phone it takes two steps.
+pick **Register**: on the phone it takes two steps. On the sign-in screen, **Demo login** fills in the demo
+email for you.
 
 ## Install the Android app
 
@@ -181,12 +182,62 @@ gh release create v1.0.0 leadflow.apk SHA256SUMS --title "LeadFlow for Android 1
 
 ## Screenshots
 
-Actual screenshots of the web app with its sample data: the leads, companies and phone numbers are made up. Taken
-in a browser at 1440 × 900 (the phone layout at 390 × 844). Tap a screenshot to see it at full size.
+Actual screenshots of the demo account, whose leads, companies and phone numbers are sample data. The Android ones
+were taken over ADB on a physical phone (720 × 1600) on 15 December 2026, in the dark theme. The web ones were
+taken in a browser at 1440 × 900 (the phone layout at 390 × 844). Tap a screenshot to see it at full size.
 
-### Android
+### Android: every day
 
-[Android screenshots — to be supplied]
+<table>
+  <tr><th>Home</th><th>Home, scrolled</th><th>Search</th></tr>
+  <tr>
+    <td><a href="apps/mobile/docs/screenshots/home.png"><img src="apps/mobile/docs/screenshots/home.png" alt="Home: open value, conversion, first response, active leads and leads by status" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/home-scrolled.png"><img src="apps/mobile/docs/screenshots/home-scrolled.png" alt="Home scrolled: the overdue card and today's follow-ups with ticks, the search bar pinned" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/search.png"><img src="apps/mobile/docs/screenshots/search.png" alt="Search finding leads, with a quick action to switch the theme" width="240"></a></td>
+  </tr>
+  <tr><th>Leads</th><th>Add lead</th><th>Follow-ups</th></tr>
+  <tr>
+    <td><a href="apps/mobile/docs/screenshots/leads.png"><img src="apps/mobile/docs/screenshots/leads.png" alt="Leads sorted by value, with status filters, search and the pipeline figures" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/add-lead.png"><img src="apps/mobile/docs/screenshots/add-lead.png" alt="Add lead sheet: name, company, phone, value and source" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/follow-ups.png"><img src="apps/mobile/docs/screenshots/follow-ups.png" alt="Follow-ups: today's cards, done today 2 of 7, and the next 7 days" width="240"></a></td>
+  </tr>
+  <tr><th>Reports</th><th>Reports: funnel and sources</th><th>Profile</th></tr>
+  <tr>
+    <td><a href="apps/mobile/docs/screenshots/reports.png"><img src="apps/mobile/docs/screenshots/reports.png" alt="Reports: revenue won this month with monthly bars and the win rate" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/reports-funnel.png"><img src="apps/mobile/docs/screenshots/reports-funnel.png" alt="Reports: conversion by stage and lead sources" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/profile.png"><img src="apps/mobile/docs/screenshots/profile.png" alt="Profile with the theme setting and log out" width="240"></a></td>
+  </tr>
+</table>
+
+### Android: a lead
+
+<table>
+  <tr><th>Lead</th><th>Timeline</th><th>Follow-up: date</th></tr>
+  <tr>
+    <td><a href="apps/mobile/docs/screenshots/lead.png"><img src="apps/mobile/docs/screenshots/lead.png" alt="A lead: status chips, the note form and the start of the timeline" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/lead-timeline.png"><img src="apps/mobile/docs/screenshots/lead-timeline.png" alt="The timeline, newest first, with the follow-up a note scheduled in an orange pill" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/picker-date.png"><img src="apps/mobile/docs/screenshots/picker-date.png" alt="Follow-up picker, date step: a month calendar with past days off" width="240"></a></td>
+  </tr>
+  <tr><th>Follow-up: time</th></tr>
+  <tr>
+    <td><a href="apps/mobile/docs/screenshots/picker-time.png"><img src="apps/mobile/docs/screenshots/picker-time.png" alt="Follow-up picker, time step: hour and minute boxes, AM or PM, and a clock dial" width="240"></a></td>
+  </tr>
+</table>
+
+### Android: account
+
+<table>
+  <tr><th>Log in</th><th>Register: you</th><th>Register: password</th></tr>
+  <tr>
+    <td><a href="apps/mobile/docs/screenshots/login.png"><img src="apps/mobile/docs/screenshots/login.png" alt="Log in screen with the Log in and Register toggle and the demo login" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/register-1.png"><img src="apps/mobile/docs/screenshots/register-1.png" alt="Register step 1 of 2: full name and email" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/register-2.png"><img src="apps/mobile/docs/screenshots/register-2.png" alt="Register step 2 of 2: password and confirmation" width="240"></a></td>
+  </tr>
+  <tr><th>Log out</th></tr>
+  <tr>
+    <td><a href="apps/mobile/docs/screenshots/signout.png"><img src="apps/mobile/docs/screenshots/signout.png" alt="Log out confirmation sheet" width="240"></a></td>
+  </tr>
+</table>
 
 ### Web
 
