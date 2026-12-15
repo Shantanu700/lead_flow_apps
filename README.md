@@ -52,7 +52,8 @@ which forwards `/api/` and `/core/` to Render.
 - **Leads.** Filter by status, search name, company, phone or the latest note, and sort by recent activity,
   value or name. Filtering, search and sorting happen on the API. The Android list loads more as you scroll.
 - **A lead.** Its status saves on tap. The discussion timeline runs newest first, and a note can schedule a
-  follow-up with the date-and-time picker. A note that set a follow-up carries it in an orange pill.
+  follow-up with the date-and-time picker. A note that set a follow-up carries it in an orange pill. A long history
+  scrolls inside its panel, on the web and on the phone.
 - **Follow-ups.** Today (tick them off), upcoming and overdue. "Today" is worked out in Asia/Kolkata time.
 - **Reports.** Revenue won by week, month or quarter, the win rate against the previous period, the funnel and
   lead sources, with a CSV export (a download on the web, the share sheet on Android).
@@ -215,7 +216,7 @@ taken in a browser at 1440 × 900 (the phone layout at 390 × 844). Tap a screen
   <tr><th>Lead</th><th>Timeline</th><th>Follow-up: date</th></tr>
   <tr>
     <td><a href="apps/mobile/docs/screenshots/lead.png"><img src="apps/mobile/docs/screenshots/lead.png" alt="A lead: status chips, the note form and the start of the timeline" width="240"></a></td>
-    <td><a href="apps/mobile/docs/screenshots/lead-timeline.png"><img src="apps/mobile/docs/screenshots/lead-timeline.png" alt="The timeline, newest first, with the follow-up a note scheduled in an orange pill" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/lead-timeline.png"><img src="apps/mobile/docs/screenshots/lead-timeline.png" alt="The timeline, newest first, with the follow-up a note scheduled in an orange pill. A long history scrolls inside the panel" width="240"></a></td>
     <td><a href="apps/mobile/docs/screenshots/picker-date.png"><img src="apps/mobile/docs/screenshots/picker-date.png" alt="Follow-up picker, date step: a month calendar with past days off" width="240"></a></td>
   </tr>
   <tr><th>Follow-up: time</th></tr>

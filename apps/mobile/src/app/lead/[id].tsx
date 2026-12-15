@@ -123,7 +123,11 @@ export default function LeadScreen() {
             {!notes.data || !l ? (
               [0, 1, 2].map((i) => <Skeleton key={i} width="100%" height={56} radius={18} color={t.card} style={{ marginBottom: 8 }} />)
             ) : (
-              <Timeline lead={l} notes={notes.data} />
+              // A long history scrolls inside its panel, so the page stays short. The 4 dp of room (taken back by the
+              // margin) keeps the newest dot's glow from being clipped by the scroller.
+              <ScrollView style={{ maxHeight: TIMELINE_MAX, margin: -4 }} contentContainerStyle={{ padding: 4 }} nestedScrollEnabled showsVerticalScrollIndicator>
+                <Timeline lead={l} notes={notes.data} />
+              </ScrollView>
             )}
           </View>
         </KeyboardRoom>
@@ -251,6 +255,7 @@ function Timeline({ lead, notes }: { lead: Lead; notes: Discussion[] }) {
 }
 
 const PRIMARY = "#F75831"
+const TIMELINE_MAX = 440
 const R = 22 // the pill's 16 px ends + the 6 px gap, so the curves run parallel (as the web)
 
 /** The web's bottom-right Notch: a cut, in the timeline panel's colour, into the bubble's corner holding the pill, with two fillets
