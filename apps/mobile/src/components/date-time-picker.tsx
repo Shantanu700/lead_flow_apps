@@ -3,7 +3,7 @@ import { Keyboard, Pressable, View, type GestureResponderEvent } from "react-nat
 import Animated, { FadeIn, FadeInLeft, FadeInRight, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
 import { create } from "zustand"
 
-import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons"
+import { ChevronLeftIcon, ChevronRightIcon, MinusIcon, PlusIcon } from "@/components/icons"
 import { Sheet } from "@/components/sheet"
 import { Text } from "@/components/text"
 
@@ -109,6 +109,7 @@ function Picker({ value, onSet, onCancel }: { value: Date | null; onSet: (d: Dat
 }
 
 const ARROW = 36 // the month arrows, in dp
+const STEP = 48 // the time picker's − and +
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
 
 /** The web's shadcn calendar: month caption between arrows, weekday initials, rounded day cells. Today sits on a
@@ -197,6 +198,14 @@ function TimeDial({ value, onChange }: { value: Date; onChange: (d: Date) => voi
     next.setHours(((hour24 % 24) + 24) % 24, ((min % 60) + 60) % 60, 0, 0)
     onChange(next)
   }
+
+  // − and +: one hour or one minute, whichever box is chosen, wrapping round the clock.
+  const step = (by: number) => (unit === "hour" ? set(h24 + by, minute) : set(h24, minute + by))
+  const stepper = (by: number) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={`One ${unit} ${by < 0 ? "earlier" : "later"}`} onPress={() => step(by)} className="items-center justify-center rounded-full bg-primary active:opacity-85" style={{ width: STEP, height: STEP }}>
+      {by < 0 ? <MinusIcon size={22} color="#fff" /> : <PlusIcon size={22} color="#fff" />}
+    </Pressable>
+  )
 
   const [dragging, setDragging] = useState(false)
   // Touch → value: the angle from 12 o'clock, clockwise. Touches land on the dial itself (its contents ignore
@@ -288,6 +297,14 @@ function TimeDial({ value, onChange }: { value: Date; onChange: (d: Date) => voi
             })}
           </Animated.View>
         </View>
+      </View>
+
+      <View className="flex-row items-center gap-6">
+        {stepper(-1)}
+        <Text weight="medium" className="w-14 text-center text-sm text-muted-foreground">
+          {unit === "hour" ? "Hour" : "Minute"}
+        </Text>
+        {stepper(1)}
       </View>
     </View>
   )

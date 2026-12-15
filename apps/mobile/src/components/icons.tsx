@@ -179,6 +179,11 @@ export const CloseIcon = (p: IconProps) => (
     <Path d="m6 6 12 12" />
   </Icon>
 )
+export const MinusIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <Path d="M5 12h14" />
+  </Icon>
+)
 export const PlusIcon = (p: IconProps) => (
   <Icon {...p}>
     <Path d="M5 12h14" />

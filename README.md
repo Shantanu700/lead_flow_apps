@@ -217,11 +217,11 @@ taken in a browser at 1440 × 900 (the phone layout at 390 × 844). Tap a screen
   <tr>
     <td><a href="apps/mobile/docs/screenshots/lead.png"><img src="apps/mobile/docs/screenshots/lead.png" alt="A lead: status chips, the note form and the start of the timeline" width="240"></a></td>
     <td><a href="apps/mobile/docs/screenshots/lead-timeline.png"><img src="apps/mobile/docs/screenshots/lead-timeline.png" alt="The timeline, newest first, with the follow-up a note scheduled in an orange pill. A long history scrolls inside the panel" width="240"></a></td>
-    <td><a href="apps/mobile/docs/screenshots/picker-date.png"><img src="apps/mobile/docs/screenshots/picker-date.png" alt="Follow-up picker, date step: a month calendar with past days off" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/picker-date.png"><img src="apps/mobile/docs/screenshots/picker-date.png" alt="Follow-up picker, date step: a month calendar with past days off and orange month arrows" width="240"></a></td>
   </tr>
   <tr><th>Follow-up: time</th></tr>
   <tr>
-    <td><a href="apps/mobile/docs/screenshots/picker-time.png"><img src="apps/mobile/docs/screenshots/picker-time.png" alt="Follow-up picker, time step: hour and minute boxes, AM or PM, and a clock dial" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/picker-time.png"><img src="apps/mobile/docs/screenshots/picker-time.png" alt="Follow-up picker, time step: hour and minute boxes, AM or PM, a clock dial, and − and + buttons to nudge the time" width="240"></a></td>
   </tr>
 </table>
 
