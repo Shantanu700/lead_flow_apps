@@ -108,6 +108,7 @@ function Picker({ value, onSet, onCancel }: { value: Date | null; onSet: (d: Dat
   )
 }
 
+const ARROW = 36 // the month arrows, in dp
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
 
 /** The web's shadcn calendar: month caption between arrows, weekday initials, rounded day cells. Today sits on a
@@ -129,15 +130,15 @@ function Month({ value, onPick }: { value: Date; onPick: (day: Date) => void }) 
 
   return (
     <View className="gap-1.5">
-      <View className="h-9 flex-row items-center justify-between">
-        <Pressable accessibilityRole="button" accessibilityLabel="Previous month" disabled={!canGoBack} onPress={() => setView(new Date(y, m - 1, 1))} className={`size-9 items-center justify-center rounded-[12px] ${canGoBack ? "active:bg-muted" : "opacity-50"}`}>
-          <ChevronLeftIcon size={16} />
+      <View className="flex-row items-center justify-between" style={{ height: ARROW }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Previous month" disabled={!canGoBack} onPress={() => setView(new Date(y, m - 1, 1))} className={`items-center justify-center rounded-full bg-primary ${canGoBack ? "active:opacity-85" : "opacity-40"}`} style={{ width: ARROW, height: ARROW }}>
+          <ChevronLeftIcon size={16} color="#fff" />
         </Pressable>
         <Text weight="medium" className="text-sm">
           {view.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
         </Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Next month" onPress={() => setView(new Date(y, m + 1, 1))} className="size-9 items-center justify-center rounded-[12px] active:bg-muted">
-          <ChevronRightIcon size={16} />
+        <Pressable accessibilityRole="button" accessibilityLabel="Next month" onPress={() => setView(new Date(y, m + 1, 1))} className="items-center justify-center rounded-full bg-primary active:opacity-85" style={{ width: ARROW, height: ARROW }}>
+          <ChevronRightIcon size={16} color="#fff" />
         </Pressable>
       </View>
       <View className="flex-row gap-1.5">
