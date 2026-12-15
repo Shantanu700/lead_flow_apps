@@ -118,7 +118,7 @@ function Panel({ onClose }: { onClose: () => void }) {
     {
       heading: "Actions",
       rows: [
-        { key: "add", label: "Add new lead", icon: <PlusIcon size={18} />, run: () => useTabBar.setState((s) => ({ adding: s.adding + 1 })) },
+        { key: "add", label: "Add new lead", icon: <PlusIcon size={18} />, run: () => router.push("/lead/new") },
         { key: "theme", label: "Toggle light / dark theme", icon: scheme === "dark" ? <SunIcon size={18} /> : <MoonIcon size={18} />, run: () => setTheme(scheme === "dark" ? "light" : "dark") },
       ]
         .filter((a) => matches(a.label))

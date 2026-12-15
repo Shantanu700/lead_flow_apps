@@ -54,7 +54,8 @@ export const ago = (iso: string) => {
     const h = Math.round(mins / 60)
     return `${h} hour${h === 1 ? "" : "s"} ago`
   }
-  const days = Math.round(mins / 1440)
+  // A day or more back, count calendar days in Kolkata, so yesterday morning is "Yesterday" even late at night.
+  const days = Math.round((Date.parse(dayKey(new Date())) - Date.parse(dayKey(iso))) / 86_400_000)
   if (days === 1) return "Yesterday"
   if (days < 7) return `${days} days ago`
   return short(iso)

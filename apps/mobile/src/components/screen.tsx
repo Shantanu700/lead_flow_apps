@@ -1,4 +1,5 @@
 import type { BottomTabBarProps } from "expo-router/js-tabs"
+import { router } from "expo-router"
 import { createRef, useEffect, useState, type ComponentRef, type ReactNode, type RefObject } from "react"
 import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from "react-native"
 import { BlurView } from "expo-blur"
@@ -32,9 +33,8 @@ export function RoundButton({ size, bg, label, onPress, children }: { size: numb
 
 export const tabButtonSize = (width: number) => (width < 360 ? 44 : 50)
 
-/** A screen sets `hidden` while a sheet or the search is open, and the tab bar drops away under it. Screens set
- *  `adding` to open the add-lead sheet from the bar's + button. */
-export const useTabBar = create<{ hidden: boolean; adding: number }>(() => ({ hidden: false, adding: 0 }))
+/** A screen sets `hidden` while a sheet or the search is open, and the tab bar drops away under it. */
+export const useTabBar = create<{ hidden: boolean }>(() => ({ hidden: false }))
 
 // Each tab's screen sits in a BlurTargetView (the tabs layout), so the bar can frost what scrolls under it on
 // Android too.
@@ -144,7 +144,7 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Add new lead"
-        onPress={() => useTabBar.setState((s) => ({ adding: s.adding + 1 }))}
+        onPress={() => router.push("/lead/new")}
         style={{ width: b + 12, height: b + 12, boxShadow: bar.shadow }}
         className="items-center justify-center rounded-full bg-primary active:opacity-85"
       >
