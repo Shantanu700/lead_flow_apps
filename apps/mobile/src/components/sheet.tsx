@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react"
-import { BackHandler, Keyboard, Platform, Pressable, StyleSheet, View } from "react-native"
+import { BackHandler, Keyboard, Platform, Pressable, StyleSheet, useWindowDimensions, View } from "react-native"
 import { GestureDetector, GestureHandlerRootView, usePanGesture } from "react-native-gesture-handler"
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
@@ -12,6 +12,7 @@ import { MORPH, SLIDE } from "@/lib/motion"
  *  Drawn inside the screen (not a Modal), so the keyboard lifts it the same way it lifts every other form. */
 export function Sheet({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
   const insets = useSafeAreaInsets()
+  const { height: screen } = useWindowDimensions()
   const keyboard = useKeyboardLift()
   // Stays drawn while it slides away.
   const [shown, setShown] = useState(open)
@@ -52,7 +53,8 @@ export function Sheet({ open, onClose, children }: { open: boolean; onClose: () 
         <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={StyleSheet.absoluteFill} />
       </Animated.View>
       <Animated.View style={[{ position: "absolute", left: 0, right: 0, bottom: 0 }, panel]} onLayout={(e) => (height.value = e.nativeEvent.layout.height)}>
-        <View className="rounded-t-[32px] bg-card px-5 pt-2" style={{ paddingBottom: insets.bottom + 16 }}>
+        {/* Never taller than the screen below the status bar: with the keyboard up, a long form scrolls (flexShrink) instead of pushing the sheet's top off screen. */}
+        <View className="rounded-t-[32px] bg-card px-5 pt-2" style={{ paddingBottom: insets.bottom + 16, maxHeight: screen - insets.top - 8 }}>
           <GestureDetector gesture={pan}>
             <View className="items-center pb-4 pt-1">
               <View className="h-1 w-9 rounded-full bg-input" />

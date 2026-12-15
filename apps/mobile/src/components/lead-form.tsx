@@ -1,6 +1,7 @@
 import type { Lead, SourceEnum } from "@api"
 import { useState } from "react"
 import { Pressable, ScrollView, View } from "react-native"
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { ErrorNote, Input, Label, PrimaryButton } from "@/components/form"
 import { Text } from "@/components/text"
@@ -10,9 +11,10 @@ import { SOURCE_OPTIONS } from "@/lib/leads"
 
 const blank = (l?: Lead | null) => ({ name: l?.name ?? "", company: l?.company ?? "", phone: l?.phone ?? "", value: l ? String(l.value ?? 0) : "", source: (l?.source ?? "") as SourceEnum | "" })
 
-/** Add a lead, or edit one: only the name is required; status is never set here (a new lead starts as New). Sits
- *  in a Sheet; a failed save keeps what was typed and says why. */
-export function LeadForm({ lead, onDone }: { lead?: Lead | null; onDone: () => void }) {
+/** Add a lead, or edit one: only the name is required; status is never set here (a new lead starts as New). Adding
+ *  fills its own screen (`fill`); editing sits in a Sheet. A failed save keeps what was typed and says why. */
+export function LeadForm({ lead, onDone, fill }: { lead?: Lead | null; onDone: () => void; fill?: boolean }) {
+  const insets = useSafeAreaInsets()
   const [form, setForm] = useState(() => blank(lead))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
@@ -47,9 +49,13 @@ export function LeadForm({ lead, onDone }: { lead?: Lead | null; onDone: () => v
   )
 
   return (
-    <ScrollView keyboardShouldPersistTaps="handled" style={{ maxHeight: 640 }} contentContainerStyle={{ gap: 14 }}>
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      style={fill ? { flex: 1 } : { maxHeight: 640, flexShrink: 1 }}
+      contentContainerStyle={fill ? { gap: 14, paddingHorizontal: 20, paddingTop: 8, paddingBottom: insets.bottom + 24 } : { gap: 14 }}
+    >
       <View className="gap-1">
-        <Text weight="light" accessibilityRole="header" className="text-2xl">
+        <Text weight="light" accessibilityRole="header" className={fill ? "text-[30px] leading-[36px]" : "text-2xl"}>
           {lead ? "Edit lead" : "Add new lead"}
         </Text>
         <Text className="text-sm text-muted-foreground">{lead ? "Only the fields you change are saved." : "Only the name is required."}</Text>

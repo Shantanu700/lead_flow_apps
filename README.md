@@ -199,7 +199,7 @@ taken in a browser at 1440 × 900 (the phone layout at 390 × 844). Tap a screen
   <tr><th>Leads</th><th>Add lead</th><th>Follow-ups</th></tr>
   <tr>
     <td><a href="apps/mobile/docs/screenshots/leads.png"><img src="apps/mobile/docs/screenshots/leads.png" alt="Leads sorted by value, with status filters, search and the pipeline figures" width="240"></a></td>
-    <td><a href="apps/mobile/docs/screenshots/add-lead.png"><img src="apps/mobile/docs/screenshots/add-lead.png" alt="Add lead sheet: name, company, phone, value and source" width="240"></a></td>
+    <td><a href="apps/mobile/docs/screenshots/add-lead.png"><img src="apps/mobile/docs/screenshots/add-lead.png" alt="Add lead screen: name, company, phone, value and source, with sample details filled in" width="240"></a></td>
     <td><a href="apps/mobile/docs/screenshots/follow-ups.png"><img src="apps/mobile/docs/screenshots/follow-ups.png" alt="Follow-ups: today's cards, done today 2 of 7, and the next 7 days" width="240"></a></td>
   </tr>
   <tr><th>Reports</th><th>Reports: funnel and sources</th><th>Profile</th></tr>

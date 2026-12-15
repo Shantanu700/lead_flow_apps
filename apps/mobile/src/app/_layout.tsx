@@ -41,6 +41,7 @@ export default function RootLayout() {
           </Stack.Protected>
           <Stack.Protected guard={signedIn}>
             <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="lead/new" />
             <Stack.Screen name="lead/[id]" />
             <Stack.Screen name="profile" />
           </Stack.Protected>
