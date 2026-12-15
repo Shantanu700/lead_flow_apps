@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons"
 import { Dot, Empty, FollowUpRow, Hero, LeadRow, openLead, Stat, Title } from "@/components/lead"
 import { Logo } from "@/components/logo"
-import { Rise, RoundButton, Skeleton, usePull } from "@/components/screen"
+import { Capped, Rise, RoundButton, Skeleton, usePull } from "@/components/screen"
 import { SearchBar, SearchView } from "@/components/search"
 import { Text } from "@/components/text"
 import { get, type Page } from "@/lib/api"
@@ -115,11 +115,13 @@ export default function Home() {
                 </Text>
               </View>
             </View>
-            <View className="gap-1.5">
-              {!today.data && [0, 1, 2].map((i) => <Skeleton key={i} width="100%" height={64} radius={18} color={t.card} />)}
-              {today.data?.length === 0 && <Text className="px-1 text-sm text-muted-foreground">No follow-ups today.</Text>}
-              {today.data?.map((l) => <FollowUpRow key={l.id} lead={l} />)}
-            </View>
+            <Capped>
+              <View className="gap-1.5">
+                {!today.data && [0, 1, 2].map((i) => <Skeleton key={i} width="100%" height={64} radius={18} color={t.card} />)}
+                {today.data?.length === 0 && <Text className="px-1 text-sm text-muted-foreground">No follow-ups today.</Text>}
+                {today.data?.map((l) => <FollowUpRow key={l.id} lead={l} />)}
+              </View>
+            </Capped>
           </View>
         </Rise>
 

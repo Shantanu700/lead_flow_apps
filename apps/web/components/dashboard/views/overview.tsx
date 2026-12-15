@@ -273,7 +273,11 @@ export function OverviewView() {
               </span>
             </div>
           </div>
-          <div className="flex min-h-0 flex-col gap-1.5 overflow-y-auto">
+          <div
+            className="flex min-h-0 flex-col gap-1.5 overflow-y-auto"
+            // Stacked, the row grows with its content, so cap the list to keep it scrolling.
+            style={compact ? { maxHeight: 440 } : undefined}
+          >
             {today.length === 0 && (
               <span className="px-1 text-sm text-muted-foreground">
                 No follow-ups today.

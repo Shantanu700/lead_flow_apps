@@ -29,6 +29,8 @@ import {
 } from "@/components/dashboard/chrome"
 import { useDash } from "@/components/dashboard/context"
 
+const STACKED_MAX = 560
+
 /** The Follow-ups tab: today's strip, done-today notch, upcoming and overdue lists. */
 export function FollowUpsView() {
   const {
@@ -155,7 +157,11 @@ export function FollowUpsView() {
               : "minmax(0,1fr)",
         }}
       >
-        <section className="flex min-h-0 min-w-0 flex-col gap-[18px] overflow-y-auto rounded-xl bg-background p-6">
+        {/* Stacked on a phone, rows take their content's height, so cap the panels to keep them scrolling inside. */}
+        <section
+          className="flex min-h-0 min-w-0 flex-col gap-[18px] overflow-y-auto rounded-xl bg-background p-6"
+          style={phone ? { maxHeight: STACKED_MAX } : undefined}
+        >
           <Title title="Upcoming" sub="Next 7 days" />
           {upcoming.length === 0 && (
             <span className="px-1 text-sm text-muted-foreground">
@@ -190,7 +196,10 @@ export function FollowUpsView() {
             </div>
           ))}
         </section>
-        <section className="flex min-h-0 min-w-0 flex-col gap-[18px] overflow-y-auto rounded-xl bg-attention p-6 text-attention-foreground">
+        <section
+          className="flex min-h-0 min-w-0 flex-col gap-[18px] overflow-y-auto rounded-xl bg-attention p-6 text-attention-foreground"
+          style={phone ? { maxHeight: STACKED_MAX } : undefined}
+        >
           <div className="flex items-start justify-between">
             <Title title="Overdue" sub="Needs a reply" subClass="opacity-70" />
             <span className="text-[44px] leading-none font-light tabular-nums">
