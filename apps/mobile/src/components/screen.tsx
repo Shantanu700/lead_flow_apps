@@ -1,6 +1,6 @@
 import type { BottomTabBarProps } from "expo-router/js-tabs"
 import { createRef, useEffect, useState, type ComponentRef, type ReactNode, type RefObject } from "react"
-import { Pressable, StyleSheet, useWindowDimensions, View, type ViewStyle } from "react-native"
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from "react-native"
 import { BlurView } from "expo-blur"
 import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from "react-native-reanimated"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
@@ -173,6 +173,16 @@ export function usePull(refresh: () => Promise<unknown>) {
 }
 
 /** A placeholder block that breathes on the morph curve while its content loads. */
+/** A list that stops at `max` dp and scrolls inside its panel, so a long one doesn't stretch the page. The 4 dp of room
+ * (taken back by the margin) keeps glows at its edges from being clipped. */
+export function Capped({ max = 440, children }: { max?: number; children: ReactNode }) {
+  return (
+    <ScrollView style={{ maxHeight: max, margin: -4 }} contentContainerStyle={{ padding: 4 }} nestedScrollEnabled>
+      {children}
+    </ScrollView>
+  )
+}
+
 export function Skeleton({ width, height, color, radius = 999, style }: { width: ViewStyle["width"]; height: number; color?: string; radius?: number; style?: ViewStyle }) {
   const t = useTokens()
   const opacity = useSharedValue(1)

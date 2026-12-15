@@ -11,7 +11,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { CheckIcon } from "@/components/icons";
 import { Avatar, Hero, openLead, toggleFollowUp } from "@/components/lead";
-import { Rise, Skeleton, usePull, StatusScrim } from "@/components/screen";
+import {
+  Capped,
+  Rise,
+  Skeleton,
+  usePull,
+  StatusScrim,
+} from "@/components/screen";
 import { Text } from "@/components/text";
 import { get } from "@/lib/api";
 import { byDay, hhmm, overdueNote, weekday } from "@/lib/format";
@@ -197,44 +203,50 @@ export default function FollowUps() {
                 Nothing scheduled for the next 7 days.
               </Text>
             )}
-            {byDay(upcoming.data ?? []).map(([day, items]) => (
-              <View key={day} className="gap-1.5">
-                <Text
-                  weight="medium"
-                  className="px-1 text-xs text-muted-foreground"
-                >
-                  {day}
-                </Text>
-                {items.map((u) => (
-                  <Pressable
-                    key={u.id}
-                    accessibilityRole="button"
-                    onPress={() => openLead(u)}
-                    className="flex-row items-center gap-3 rounded-row bg-card py-3 pl-3.5 pr-4 active:bg-secondary"
-                  >
-                    <Avatar name={u.name} />
-                    <View className="flex-1 gap-0.5">
+            {!!upcoming.data?.length && (
+              <Capped>
+                <View className="gap-[18px]">
+                  {byDay(upcoming.data ?? []).map(([day, items]) => (
+                    <View key={day} className="gap-1.5">
                       <Text
                         weight="medium"
-                        numberOfLines={1}
-                        className="text-sm"
+                        className="px-1 text-xs text-muted-foreground"
                       >
-                        {u.name}
+                        {day}
                       </Text>
-                      <Text
-                        numberOfLines={1}
-                        className="text-xs text-muted-foreground"
-                      >
-                        {u.last_note?.note ?? u.company}
-                      </Text>
+                      {items.map((u) => (
+                        <Pressable
+                          key={u.id}
+                          accessibilityRole="button"
+                          onPress={() => openLead(u)}
+                          className="flex-row items-center gap-3 rounded-row bg-card py-3 pl-3.5 pr-4 active:bg-secondary"
+                        >
+                          <Avatar name={u.name} />
+                          <View className="flex-1 gap-0.5">
+                            <Text
+                              weight="medium"
+                              numberOfLines={1}
+                              className="text-sm"
+                            >
+                              {u.name}
+                            </Text>
+                            <Text
+                              numberOfLines={1}
+                              className="text-xs text-muted-foreground"
+                            >
+                              {u.last_note?.note ?? u.company}
+                            </Text>
+                          </View>
+                          <Text weight="light" className="text-[15px]">
+                            {hhmm(u.next_follow_up_at)}
+                          </Text>
+                        </Pressable>
+                      ))}
                     </View>
-                    <Text weight="light" className="text-[15px]">
-                      {hhmm(u.next_follow_up_at)}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            ))}
+                  ))}
+                </View>
+              </Capped>
+            )}
           </View>
         </Rise>
 
@@ -263,24 +275,30 @@ export default function FollowUps() {
                 Nothing overdue.
               </Text>
             )}
-            {overdue.data?.map((o) => (
-              <Pressable
-                key={o.id}
-                accessibilityRole="button"
-                onPress={() => openLead(o)}
-                className="gap-0.5 border-t border-attention-foreground/20 pt-3.5"
-              >
-                <Text
-                  weight="light"
-                  className="text-lg text-attention-foreground"
-                >
-                  {o.name}
-                </Text>
-                <Text className="text-sm text-attention-foreground/70">
-                  {overdueNote(o)}
-                </Text>
-              </Pressable>
-            ))}
+            {!!overdue.data?.length && (
+              <Capped>
+                <View className="gap-[18px]">
+                  {overdue.data?.map((o) => (
+                    <Pressable
+                      key={o.id}
+                      accessibilityRole="button"
+                      onPress={() => openLead(o)}
+                      className="gap-0.5 border-t border-attention-foreground/20 pt-3.5"
+                    >
+                      <Text
+                        weight="light"
+                        className="text-lg text-attention-foreground"
+                      >
+                        {o.name}
+                      </Text>
+                      <Text className="text-sm text-attention-foreground/70">
+                        {overdueNote(o)}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+              </Capped>
+            )}
           </View>
         </Rise>
       </ScrollView>
