@@ -7,7 +7,7 @@ sample data) is in [lead_flow_backend](https://github.com/Shantanu700/lead_flow_
 ## Links
 
 - [Web app](https://leadflow.playernotk.me)
-- Android APK: [download link — to be supplied with the first release]
+- Android APK: [leadflow.apk](https://github.com/Shantanu700/lead_flow_apps/releases/latest/download/leadflow.apk), from the [latest release](https://github.com/Shantanu700/lead_flow_apps/releases/latest), which also has its SHA-256 checksum
 - [Demo login](#demo-login)
 - [All screenshots](#screenshots)
 - [API repository](https://github.com/Shantanu700/lead_flow_backend)
@@ -28,7 +28,7 @@ email for you.
 
 ## Install the Android app
 
-1. On the phone, open the APK link [— to be supplied with the first release] and download it.
+1. On the phone, open [leadflow.apk](https://github.com/Shantanu700/lead_flow_apps/releases/latest/download/leadflow.apk) and download it.
 2. Open the downloaded file. Android asks once to allow installs from your browser or Files app; allow it.
 3. Open LeadFlow and log in with the [demo login](#demo-login), or register.
 
@@ -161,7 +161,7 @@ NODE_ENV=production ./gradlew app:assembleRelease -PreactNativeArchitectures=arm
 
 Install it on a connected phone with `adb install -r app/build/outputs/apk/release/app-release.apk`.
 
-To publish a version, raise `version` in `app.json`, rebuild, rename the APK to `leadflow.apk`, write its checksum
+To publish a version, raise `version` and `android.versionCode` in `app.json`, rebuild, rename the APK to `leadflow.apk`, write its checksum
 and attach both to a new GitHub release:
 
 ```bash
