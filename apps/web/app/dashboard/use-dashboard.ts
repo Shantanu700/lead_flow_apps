@@ -4,7 +4,7 @@
 // page and its views read it through DashboardContext (useDash()).
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Flip } from "gsap/Flip"
 import { toast } from "sonner"
 
@@ -26,6 +26,7 @@ import { PERIOD_KEY, ZERO_COUNTS, type Period, type Status } from "@/lib/leads"
 import { reduceMotion } from "@/lib/motion"
 import { useViewMorph } from "@/hooks/use-view-morph"
 import { useDashboardMotion } from "@/hooks/use-dashboard-motion"
+import { NAV } from "@/components/dashboard/icons"
 import { useFrameLayout } from "@/hooks/use-frame-layout"
 import { useReports } from "@/hooks/use-reports"
 import { useFollowUpStrip } from "@/hooks/use-follow-up-strip"
@@ -34,9 +35,16 @@ import { useLeadList } from "@/hooks/use-lead-list"
 import { useLeadSheet } from "@/hooks/use-lead-sheet"
 import { useLeadDialog } from "@/hooks/use-lead-dialog"
 
+// The open tab lives in the URL (?tab=leads), so a refresh, a shared link or
+// Back lands on it. Dashboard, the default, has no param.
+const slug = (v: number) => NAV[v][0].toLowerCase()
+const tabOf = (t: string | null) =>
+  Math.max(0, NAV.findIndex((_, v) => slug(v) === t))
+
 export function useDashboard() {
   const user = useSession()
   const router = useRouter()
+  const urlTab = tabOf(useSearchParams().get("tab"))
 
   async function logOut() {
     const { error } = await deleteCoreLogin().catch(() => ({
@@ -50,10 +58,11 @@ export function useDashboard() {
   }
   const toggleTheme = useThemeToggle()
   const contentRef = React.useRef<HTMLDivElement>(null)
-  const [view, setView] = React.useState(0)
+  const [first] = React.useState(urlTab)
+  const [view, setView] = React.useState(first)
   // The rail highlight follows a click at once; `view` follows after the
   // exit animation.
-  const [nav, setNav] = React.useState(0)
+  const [nav, setNav] = React.useState(first)
   const { setList, fetchList, ...listTab } = useLeadList()
   const { filter, q, sort, page, list, setFilter, setPage } = listTab
   // Server data. Each tab loads only what it shows (see `load`).
@@ -143,7 +152,7 @@ export function useDashboard() {
   // Deferred a tick: React's dev double-mount cancels the first timer, so
   // the data loads once.
   React.useEffect(() => {
-    const t = setTimeout(() => void load(0).then(() => setReady(true)))
+    const t = setTimeout(() => void load(first).then(() => setReady(true)))
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
   }, [])
@@ -158,6 +167,27 @@ export function useDashboard() {
     rowIds,
     load,
   })
+
+  // A tab switch adds a history entry. pushState is Next's shallow URL
+  // update: useSearchParams follows it, but the page isn't re-requested (as
+  // router.push would), so the tab's own animation runs undisturbed.
+  React.useEffect(() => {
+    if (nav === urlTab) return
+    const url = new URL(window.location.href)
+    if (nav) url.searchParams.set("tab", slug(nav))
+    else url.searchParams.delete("tab")
+    window.history.pushState(null, "", url)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on a switch
+  }, [nav])
+  // Back and Forward change the URL first; the tab follows with its morph.
+  const latestGo = React.useRef(go)
+  React.useEffect(() => {
+    latestGo.current = go
+  })
+  React.useEffect(() => {
+    if (urlTab !== nav) latestGo.current(urlTab)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on a URL change
+  }, [urlTab])
 
   const { odDir, ...overdueCard } = useOverdueCard({ overdue, contextSafe })
 
