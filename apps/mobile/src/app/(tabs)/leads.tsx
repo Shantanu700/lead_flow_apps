@@ -62,7 +62,7 @@ export default function Leads() {
           <Text weight="light" accessibilityRole="header" className="text-[30px] leading-[36px]">
             Leads
           </Text>
-          <Text className="pb-1 text-[13px] text-muted-foreground">{list.data ? `${list.data.pages[0].count} shown` : ""}</Text>
+          {list.data ? <Text className="pb-1 text-[13px] text-muted-foreground">{`${list.data.pages[0].count} shown`}</Text> : <Skeleton width={56} height={12} style={{ marginBottom: 6 }} />}
         </View>
         <View style={{ height: 48 }} className="flex-row items-center gap-3 rounded-full bg-background pl-5 pr-1.5">
           <SearchIcon size={18} color={t["muted-foreground"]} />
@@ -82,7 +82,7 @@ export default function Leads() {
                 <Text weight="medium" className={`text-[13px] ${on ? "text-background" : "text-foreground"}`}>
                   {s}
                 </Text>
-                <Text className={`text-[13px] opacity-70 ${on ? "text-background" : "text-foreground"}`}>{s === "All" ? (total ?? "") : (by?.[s] ?? "")}</Text>
+                {(s === "All" ? total : by?.[s]) == null ? <Skeleton width={14} height={10} /> : <Text className={`text-[13px] opacity-70 ${on ? "text-background" : "text-foreground"}`}>{s === "All" ? total : by?.[s]}</Text>}
               </Pressable>
             )
           })}
@@ -104,16 +104,16 @@ export default function Leads() {
             <Hero>
               <View className="flex-row flex-wrap justify-between gap-y-4">
                 <View className="w-1/2">
-                  <Stat label="Open value" value={stats.data ? inr(stats.data.open_value) : "—"} />
+                  <Stat label="Open value" value={stats.data && inr(stats.data.open_value)} />
                 </View>
                 <View className="w-1/2">
-                  <Stat label="Open leads" value={String(stats.data?.open_leads ?? "—")} />
+                  <Stat label="Open leads" value={stats.data && String(stats.data.open_leads)} />
                 </View>
                 <View className="w-1/2">
-                  <Stat label="Avg. lead value" value={stats.data ? inr(stats.data.avg_value) : "—"} />
+                  <Stat label="Avg. lead value" value={stats.data && inr(stats.data.avg_value)} />
                 </View>
                 <View className="w-1/2">
-                  <Stat label="Win rate (closed)" value={pct(stats.data?.win_rate)} />
+                  <Stat label="Win rate (closed)" value={stats.data && pct(stats.data.win_rate)} />
                 </View>
               </View>
             </Hero>

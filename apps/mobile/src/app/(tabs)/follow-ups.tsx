@@ -27,6 +27,9 @@ const TITLE = "text-2xl leading-[29px]";
 
 /** Today's follow-ups to tick off, the next 7 days by day, and what's overdue. "Today" is Asia/Kolkata's, as the
  *  server decides it. */
+/** Skeleton colour on the peach Overdue card, whose text is near-black. */
+const INK = "rgba(27,27,27,0.12)";
+
 export default function FollowUps() {
   const insets = useSafeAreaInsets();
   const t = useTokens();
@@ -88,13 +91,7 @@ export default function FollowUps() {
             >
               {!today.data &&
                 [0, 1].map((i) => (
-                  <Skeleton
-                    key={i}
-                    width={tile}
-                    height={150}
-                    radius={20}
-                    color={t.card}
-                  />
+                  <Skeleton key={i} width={tile} height={150} radius={20} />
                 ))}
               {today.data?.length === 0 && (
                 <View
@@ -167,16 +164,35 @@ export default function FollowUps() {
               >
                 Done today
               </Text>
-              <Text className="text-[13px] text-attention-foreground/70">
-                {left} still to go
-              </Text>
+              {today.data ? (
+                <Text className="text-[13px] text-attention-foreground/70">
+                  {left} still to go
+                </Text>
+              ) : (
+                <Skeleton
+                  width={80}
+                  height={12}
+                  color={INK}
+                  style={{ marginVertical: 3 }}
+                />
+              )}
             </View>
-            <Text
-              weight="light"
-              className="text-[40px] text-attention-foreground"
-            >
-              {list.length - left}/{list.length}
-            </Text>
+            {today.data ? (
+              <Text
+                weight="light"
+                className="text-[40px] text-attention-foreground"
+              >
+                {list.length - left}/{list.length}
+              </Text>
+            ) : (
+              <Skeleton
+                width={64}
+                height={36}
+                radius={12}
+                color={INK}
+                style={{ marginVertical: 12 }}
+              />
+            )}
           </View>
         </Rise>
 
@@ -263,13 +279,27 @@ export default function FollowUps() {
                   Needs a reply
                 </Text>
               </Text>
-              <Text
-                weight="light"
-                className="text-[44px] leading-[48px] text-attention-foreground"
-              >
-                {overdue.data?.length ?? "–"}
-              </Text>
+              {overdue.data ? (
+                <Text
+                  weight="light"
+                  className="text-[44px] leading-[48px] text-attention-foreground"
+                >
+                  {overdue.data.length}
+                </Text>
+              ) : (
+                <Skeleton
+                  width={36}
+                  height={38}
+                  radius={12}
+                  color={INK}
+                  style={{ marginTop: 5 }}
+                />
+              )}
             </View>
+            {!overdue.data &&
+              [0, 1, 2].map((i) => (
+                <Skeleton key={i} width="70%" height={18} color={INK} />
+              ))}
             {overdue.data?.length === 0 && (
               <Text className="text-sm text-attention-foreground/70">
                 Nothing overdue.
