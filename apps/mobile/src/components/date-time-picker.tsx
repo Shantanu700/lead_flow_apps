@@ -108,6 +108,7 @@ function Picker({ value, onSet, onCancel }: { value: Date | null; onSet: (d: Dat
   )
 }
 
+const ARROW = 36 // the month arrows, in dp
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
 
 /** The web's shadcn calendar: month caption between arrows, weekday initials, rounded day cells. Today sits on a
@@ -129,15 +130,15 @@ function Month({ value, onPick }: { value: Date; onPick: (day: Date) => void }) 
 
   return (
     <View className="gap-1.5">
-      <View className="h-9 flex-row items-center justify-between">
-        <Pressable accessibilityRole="button" accessibilityLabel="Previous month" disabled={!canGoBack} onPress={() => setView(new Date(y, m - 1, 1))} className={`size-9 items-center justify-center rounded-[12px] ${canGoBack ? "active:bg-muted" : "opacity-50"}`}>
-          <ChevronLeftIcon size={16} />
+      <View className="flex-row items-center justify-between" style={{ height: ARROW }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Previous month" disabled={!canGoBack} onPress={() => setView(new Date(y, m - 1, 1))} className={`items-center justify-center rounded-full bg-primary ${canGoBack ? "active:opacity-85" : "opacity-40"}`} style={{ width: ARROW, height: ARROW }}>
+          <ChevronLeftIcon size={16} color="#fff" />
         </Pressable>
         <Text weight="medium" className="text-sm">
           {view.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}
         </Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Next month" onPress={() => setView(new Date(y, m + 1, 1))} className="size-9 items-center justify-center rounded-[12px] active:bg-muted">
-          <ChevronRightIcon size={16} />
+        <Pressable accessibilityRole="button" accessibilityLabel="Next month" onPress={() => setView(new Date(y, m + 1, 1))} className="items-center justify-center rounded-full bg-primary active:opacity-85" style={{ width: ARROW, height: ARROW }}>
+          <ChevronRightIcon size={16} color="#fff" />
         </Pressable>
       </View>
       <View className="flex-row gap-1.5">
@@ -179,6 +180,8 @@ function Month({ value, onPick }: { value: Date; onPick: (day: Date) => void }) 
 const DIAL = 224
 const RING = 86 // radius of the numbers
 const BUBBLE = 36
+const MARK = 32 // a number's box; set in dp, since NativeWind's rem is 14 and size-8 would be 28
+const PIVOT = 8
 
 /** The web's clock dial. The hour and minute boxes switch the dial between the two; tap or drag on the dial to
  *  pick, and picking the hour moves on to the minutes. The hand turns to each pick, except while dragging. */
@@ -269,14 +272,14 @@ function TimeDial({ value, onChange }: { value: Date; onChange: (d: Date) => voi
             <View className="absolute bg-primary" style={{ left: DIAL / 2 - 1, top: DIAL / 2 - RING, width: 2, height: RING }} />
             <View className="absolute rounded-full bg-primary" style={{ left: DIAL / 2 - BUBBLE / 2, top: DIAL / 2 - RING - BUBBLE / 2, width: BUBBLE, height: BUBBLE }} />
           </Animated.View>
-          <View className="absolute size-2 rounded-full bg-primary" style={{ left: DIAL / 2 - 4, top: DIAL / 2 - 4 }} />
+          <View className="absolute rounded-full bg-primary" style={{ width: PIVOT, height: PIVOT, left: (DIAL - PIVOT) / 2, top: (DIAL - PIVOT) / 2 }} />
           {/* Numbers; the set fades in when the dial switches units. */}
           <Animated.View key={unit} entering={FadeIn.duration(200)} style={{ position: "absolute", inset: 0 }}>
             {marks.map((n, i) => {
               const rad = ((i + (unit === "hour" ? 1 : 0)) * 30 * Math.PI) / 180
               const on = n === current
               return (
-                <View key={n} className="absolute size-8 items-center justify-center" style={{ left: DIAL / 2 + RING * Math.sin(rad) - 16, top: DIAL / 2 - RING * Math.cos(rad) - 16 }}>
+                <View key={n} className="absolute items-center justify-center" style={{ width: MARK, height: MARK, left: DIAL / 2 + RING * Math.sin(rad) - MARK / 2, top: DIAL / 2 - RING * Math.cos(rad) - MARK / 2 }}>
                   <Text weight={on ? "medium" : "regular"} className={`text-sm ${on ? "text-primary-foreground" : "text-foreground"}`}>
                     {unit === "hour" ? n : pad(n)}
                   </Text>

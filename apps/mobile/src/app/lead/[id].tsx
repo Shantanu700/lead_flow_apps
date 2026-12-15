@@ -123,7 +123,11 @@ export default function LeadScreen() {
             {!notes.data || !l ? (
               [0, 1, 2].map((i) => <Skeleton key={i} width="100%" height={56} radius={18} color={t.card} style={{ marginBottom: 8 }} />)
             ) : (
-              <Timeline lead={l} notes={notes.data} />
+              // A long history scrolls inside its panel, so the page stays short. The 4 dp of room (taken back by the
+              // margin) keeps the newest dot's glow from being clipped by the scroller.
+              <ScrollView style={{ maxHeight: TIMELINE_MAX, margin: -4 }} contentContainerStyle={{ padding: 4 }} nestedScrollEnabled showsVerticalScrollIndicator>
+                <Timeline lead={l} notes={notes.data} />
+              </ScrollView>
             )}
           </View>
         </KeyboardRoom>
@@ -219,8 +223,9 @@ function Timeline({ lead, notes }: { lead: Lead; notes: Discussion[] }) {
             {i < entries.length - 1 && <View className="absolute bottom-0 w-px bg-border" style={{ top: 20, left: 6.5 }} />}
             <Animated.View
               entering={ZoomIn.delay(160 + i * 50).duration(450).easing(POP)}
-              className={`mt-1 size-3.5 rounded-full ${i === 0 ? "bg-primary" : e.system ? "border-2 border-muted-foreground/40 bg-card" : "bg-muted-foreground/30"}`}
-              style={i === 0 ? { boxShadow: "0 0 0 4px rgba(247,88,49,0.18)" } : undefined}
+              className={`rounded-full ${i === 0 ? "bg-primary" : e.system ? "border-2 border-muted-foreground/40 bg-card" : "bg-muted-foreground/30"}`}
+              // In dp (NativeWind's rem is 14), so the dot centres on the rail at left 6.5.
+              style={[{ width: 14, height: 14, marginTop: 4 }, i === 0 && { boxShadow: "0 0 0 4px rgba(247,88,49,0.18)" }]}
             />
             <View className="flex-1 gap-2">
               <Text weight="medium" className="text-xs">
@@ -250,19 +255,21 @@ function Timeline({ lead, notes }: { lead: Lead; notes: Discussion[] }) {
 }
 
 const PRIMARY = "#F75831"
+const TIMELINE_MAX = 440
 const R = 22 // the pill's 16 px ends + the 6 px gap, so the curves run parallel (as the web)
 
-/** The web's bottom-right Notch: a card-coloured cut into the bubble's corner holding the pill, with two fillets
+/** The web's bottom-right Notch: a cut, in the timeline panel's colour, into the bubble's corner holding the pill, with two fillets
  *  curving the bubble's edges into it. */
 function Notch({ children }: { children: ReactNode }) {
   const t = useTokens()
   const fillet = (style: object) => (
     <Svg width={R} height={R} style={[{ position: "absolute" }, style]} pointerEvents="none">
-      <Path d={`M0 ${R} A${R} ${R} 0 0 0 ${R} 0 L${R} ${R} Z`} fill={t.card} />
+      <Path d={`M0 ${R} A${R} ${R} 0 0 0 ${R} 0 L${R} ${R} Z`} fill={t.background} />
     </Svg>
   )
   return (
-    <View className="absolute bottom-0 right-0 bg-card" style={{ borderTopLeftRadius: R, paddingTop: 6, paddingLeft: 6 }}>
+    // 1 dp past the bubble's right and bottom edges (padded back), so its anti-aliased edge can't show beside the pill.
+    <View className="absolute bg-background" style={{ right: -1, bottom: -1, borderTopLeftRadius: R, paddingTop: 6, paddingLeft: 6, paddingRight: 1, paddingBottom: 1 }}>
       {children}
       {fillet({ right: 0, top: -R })}
       {fillet({ bottom: 0, left: -R })}
