@@ -3,7 +3,7 @@ import { Keyboard, Pressable, View, type GestureResponderEvent } from "react-nat
 import Animated, { FadeIn, FadeInLeft, FadeInRight, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated"
 import { create } from "zustand"
 
-import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons"
+import { ChevronLeftIcon, ChevronRightIcon, MinusIcon, PlusIcon } from "@/components/icons"
 import { Sheet } from "@/components/sheet"
 import { Text } from "@/components/text"
 
@@ -198,6 +198,14 @@ function TimeDial({ value, onChange }: { value: Date; onChange: (d: Date) => voi
     onChange(next)
   }
 
+  // − and +: one hour or one minute, whichever box is chosen, wrapping round the clock.
+  const step = (by: number) => (unit === "hour" ? set(h24 + by, minute) : set(h24, minute + by))
+  const stepper = (by: number) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={`One ${unit} ${by < 0 ? "earlier" : "later"}`} onPress={() => step(by)} hitSlop={8} className="items-center justify-center rounded-full bg-primary active:opacity-85" style={{ width: ARROW, height: ARROW }}>
+      {by < 0 ? <MinusIcon size={16} color="#fff" /> : <PlusIcon size={16} color="#fff" />}
+    </Pressable>
+  )
+
   const [dragging, setDragging] = useState(false)
   // Touch → value: the angle from 12 o'clock, clockwise. Touches land on the dial itself (its contents ignore
   // them), so their position is measured from its corner.
@@ -252,42 +260,46 @@ function TimeDial({ value, onChange }: { value: Date; onChange: (d: Date) => voi
         </View>
       </View>
 
-      <View
-        onStartShouldSetResponder={() => true}
-        onMoveShouldSetResponder={() => true}
-        onResponderTerminationRequest={() => false}
-        onResponderGrant={(e) => (setDragging(true), pick(e))}
-        onResponderMove={pick}
-        onResponderRelease={() => (setDragging(false), unit === "hour" && setUnit("minute"))}
-        onResponderTerminate={() => setDragging(false)}
-        accessibilityRole="adjustable"
-        accessibilityLabel={unit === "hour" ? "Hour" : "Minute"}
-        accessibilityValue={{ text: `${pad(h12)}:${pad(minute)} ${pm ? "PM" : "AM"}` }}
-        className="rounded-full bg-muted"
-        style={{ width: DIAL, height: DIAL }}
-      >
-        <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
-          {/* Hand: a full-size layer turning about the centre, with the line and the bubble on its top half. */}
-          <Animated.View style={[{ position: "absolute", inset: 0 }, hand]}>
-            <View className="absolute bg-primary" style={{ left: DIAL / 2 - 1, top: DIAL / 2 - RING, width: 2, height: RING }} />
-            <View className="absolute rounded-full bg-primary" style={{ left: DIAL / 2 - BUBBLE / 2, top: DIAL / 2 - RING - BUBBLE / 2, width: BUBBLE, height: BUBBLE }} />
-          </Animated.View>
-          <View className="absolute rounded-full bg-primary" style={{ width: PIVOT, height: PIVOT, left: (DIAL - PIVOT) / 2, top: (DIAL - PIVOT) / 2 }} />
-          {/* Numbers; the set fades in when the dial switches units. */}
-          <Animated.View key={unit} entering={FadeIn.duration(200)} style={{ position: "absolute", inset: 0 }}>
-            {marks.map((n, i) => {
-              const rad = ((i + (unit === "hour" ? 1 : 0)) * 30 * Math.PI) / 180
-              const on = n === current
-              return (
-                <View key={n} className="absolute items-center justify-center" style={{ width: MARK, height: MARK, left: DIAL / 2 + RING * Math.sin(rad) - MARK / 2, top: DIAL / 2 - RING * Math.cos(rad) - MARK / 2 }}>
-                  <Text weight={on ? "medium" : "regular"} className={`text-sm ${on ? "text-primary-foreground" : "text-foreground"}`}>
-                    {unit === "hour" ? n : pad(n)}
-                  </Text>
-                </View>
-              )
-            })}
-          </Animated.View>
+      <View className="flex-row items-center gap-5">
+        {stepper(-1)}
+        <View
+          onStartShouldSetResponder={() => true}
+          onMoveShouldSetResponder={() => true}
+          onResponderTerminationRequest={() => false}
+          onResponderGrant={(e) => (setDragging(true), pick(e))}
+          onResponderMove={pick}
+          onResponderRelease={() => (setDragging(false), unit === "hour" && setUnit("minute"))}
+          onResponderTerminate={() => setDragging(false)}
+          accessibilityRole="adjustable"
+          accessibilityLabel={unit === "hour" ? "Hour" : "Minute"}
+          accessibilityValue={{ text: `${pad(h12)}:${pad(minute)} ${pm ? "PM" : "AM"}` }}
+          className="rounded-full bg-muted"
+          style={{ width: DIAL, height: DIAL }}
+        >
+          <View pointerEvents="none" style={{ position: "absolute", inset: 0 }}>
+            {/* Hand: a full-size layer turning about the centre, with the line and the bubble on its top half. */}
+            <Animated.View style={[{ position: "absolute", inset: 0 }, hand]}>
+              <View className="absolute bg-primary" style={{ left: DIAL / 2 - 1, top: DIAL / 2 - RING, width: 2, height: RING }} />
+              <View className="absolute rounded-full bg-primary" style={{ left: DIAL / 2 - BUBBLE / 2, top: DIAL / 2 - RING - BUBBLE / 2, width: BUBBLE, height: BUBBLE }} />
+            </Animated.View>
+            <View className="absolute rounded-full bg-primary" style={{ width: PIVOT, height: PIVOT, left: (DIAL - PIVOT) / 2, top: (DIAL - PIVOT) / 2 }} />
+            {/* Numbers; the set fades in when the dial switches units. */}
+            <Animated.View key={unit} entering={FadeIn.duration(200)} style={{ position: "absolute", inset: 0 }}>
+              {marks.map((n, i) => {
+                const rad = ((i + (unit === "hour" ? 1 : 0)) * 30 * Math.PI) / 180
+                const on = n === current
+                return (
+                  <View key={n} className="absolute items-center justify-center" style={{ width: MARK, height: MARK, left: DIAL / 2 + RING * Math.sin(rad) - MARK / 2, top: DIAL / 2 - RING * Math.cos(rad) - MARK / 2 }}>
+                    <Text weight={on ? "medium" : "regular"} className={`text-sm ${on ? "text-primary-foreground" : "text-foreground"}`}>
+                      {unit === "hour" ? n : pad(n)}
+                    </Text>
+                  </View>
+                )
+              })}
+            </Animated.View>
+          </View>
         </View>
+        {stepper(1)}
       </View>
     </View>
   )
