@@ -1,0 +1,9 @@
+{
+  "name": "leadflow",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "web": "bun --filter web dev",
+    "mobile": "cd apps/mobile && bun run start"
+  }
+}
