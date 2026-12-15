@@ -42,6 +42,9 @@ import { useTokens } from "@/lib/theme";
 
 /** Revenue by week, month or quarter, the win rate against the last period, the funnel and lead sources. The
  *  report goes out as CSV through the share sheet. */
+/** Skeleton colour on the peach and brand cards, whose text is near-black. */
+const INK = "rgba(27,27,27,0.12)";
+
 export default function Reports() {
   const insets = useSafeAreaInsets();
   const t = useTokens();
@@ -172,20 +175,15 @@ export default function Reports() {
               />
             )}
             <View className="mt-5 flex-row justify-between">
-              <Stat
-                label="Deals won"
-                value={rep ? String(rep.deals_won) : "—"}
-              />
-              <Stat
-                label="Avg. deal size"
-                value={rep ? inr(rep.avg_deal) : "—"}
-              />
+              <Stat label="Deals won" value={rep && String(rep.deals_won)} />
+              <Stat label="Avg. deal size" value={rep && inr(rep.avg_deal)} />
               <Stat
                 label="Avg. time to close"
                 value={
-                  rep?.avg_days_to_close == null
+                  rep &&
+                  (rep.avg_days_to_close == null
                     ? "—"
-                    : Math.round(rep.avg_days_to_close) + " days"
+                    : Math.round(rep.avg_days_to_close) + " days")
                 }
               />
             </View>
@@ -193,6 +191,16 @@ export default function Reports() {
               className="mt-8 flex-row items-end gap-1.5"
               style={{ height: 200 }}
             >
+              {!rep &&
+                [80, 110, 95, 140, 125, 170].map((h, i) => (
+                  <Skeleton
+                    key={i}
+                    width={undefined}
+                    height={h}
+                    radius={14}
+                    style={{ flex: 1 }}
+                  />
+                ))}
               {(rep?.bars ?? []).map(({ label, value }, i, all) => (
                 <RevenueBar
                   key={`${period}-${label}`}
@@ -216,16 +224,30 @@ export default function Reports() {
               >
                 Win rate
               </Text>
-              <Text className="text-sm text-attention-foreground/70">
-                {winNote}
-              </Text>
+              {rep ? (
+                <Text className="text-sm text-attention-foreground/70">
+                  {winNote}
+                </Text>
+              ) : (
+                <Skeleton width="80%" height={12} color={INK} />
+              )}
             </View>
-            <Text
-              weight="light"
-              className="text-5xl leading-[52px] text-attention-foreground"
-            >
-              {pct(rep?.win_rate)}
-            </Text>
+            {rep ? (
+              <Text
+                weight="light"
+                className="text-5xl leading-[52px] text-attention-foreground"
+              >
+                {pct(rep.win_rate)}
+              </Text>
+            ) : (
+              <Skeleton
+                width={72}
+                height={42}
+                radius={14}
+                color={INK}
+                style={{ marginBottom: 5 }}
+              />
+            )}
           </View>
         </Rise>
 
@@ -269,24 +291,36 @@ export default function Reports() {
                     </Text>
                   </View>
                   <View className="flex-1 items-end">
-                    <View
-                      className="h-9 rounded-full bg-foreground"
-                      style={{
-                        minWidth: 36,
-                        width: `${((funnel[s] ?? 0) / fmax) * 100}%`,
-                        opacity: Math.max(0.15, (funnel[s] ?? 0) / fmax),
-                      }}
-                    />
+                    {!rep ? (
+                      <Skeleton width="50%" height={36} />
+                    ) : (
+                      <View
+                        className="h-9 rounded-full bg-foreground"
+                        style={{
+                          minWidth: 36,
+                          width: `${((funnel[s] ?? 0) / fmax) * 100}%`,
+                          opacity: Math.max(0.15, (funnel[s] ?? 0) / fmax),
+                        }}
+                      />
+                    )}
                   </View>
-                  <Text
-                    weight="light"
-                    numberOfLines={1}
-                    className="text-right text-[15px]"
-                    style={{ width: 72 }}
-                    adjustsFontSizeToFit
-                  >
-                    {mode === "Count" ? (funnel[s] ?? 0) : kfmt(funnel[s] ?? 0)}
-                  </Text>
+                  {!rep ? (
+                    <View style={{ width: 72 }} className="items-end">
+                      <Skeleton width={32} height={12} />
+                    </View>
+                  ) : (
+                    <Text
+                      weight="light"
+                      numberOfLines={1}
+                      className="text-right text-[15px]"
+                      style={{ width: 72 }}
+                      adjustsFontSizeToFit
+                    >
+                      {mode === "Count"
+                        ? (funnel[s] ?? 0)
+                        : kfmt(funnel[s] ?? 0)}
+                    </Text>
+                  )}
                 </View>
               ))}
             </View>
@@ -306,13 +340,27 @@ export default function Reports() {
                   {PERIOD_LABEL[period]}
                 </Text>
               </Text>
-              <Text weight="medium" className="text-[13px] text-brand-ink">
-                {rep ? `${rep.leads} leads` : ""}
-              </Text>
+              {rep ? (
+                <Text weight="medium" className="text-[13px] text-brand-ink">
+                  {`${rep.leads} leads`}
+                </Text>
+              ) : (
+                <Skeleton width={56} height={12} color={INK} />
+              )}
             </View>
             <View className="h-14 flex-row gap-0.5 overflow-hidden rounded-row">
-              {!rep?.sources.length && (
-                <View className="flex-1 rounded bg-brand-ink/20" />
+              {!rep ? (
+                <Skeleton
+                  width={undefined}
+                  height={56}
+                  radius={4}
+                  color={INK}
+                  style={{ flex: 1 }}
+                />
+              ) : (
+                !rep.sources.length && (
+                  <View className="flex-1 rounded bg-brand-ink/20" />
+                )
               )}
               {rep?.sources.map(({ source, share: p }, i) => (
                 <View
@@ -323,6 +371,10 @@ export default function Reports() {
               ))}
             </View>
             <View className="gap-2.5">
+              {!rep &&
+                [0, 1, 2].map((i) => (
+                  <Skeleton key={i} width="60%" height={14} color={INK} />
+                ))}
               {rep?.sources.length === 0 && (
                 <Text className="text-sm text-brand-ink/70">{`No leads came in this ${unit}.`}</Text>
               )}

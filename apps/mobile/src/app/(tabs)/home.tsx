@@ -23,6 +23,9 @@ const HIDE = 64 // the logo row, 52 + 12
 const HEADER = HIDE + 48 + 12
 
 /** The Dashboard: the pipeline hero, the overdue card, today's follow-ups, the status filter and recent leads. */
+/** Skeleton colour on the peach and brand cards, whose text is near-black. */
+const INK = "rgba(27,27,27,0.12)"
+
 export default function Home() {
   const insets = useSafeAreaInsets()
   const t = useTokens()
@@ -90,9 +93,9 @@ export default function Home() {
               </Text>
             </View>
             <View className="mt-5 flex-row justify-between">
-              <Stat label="Conversion rate" value={pct(d?.conversion_rate)} />
-              <Stat label="Avg. first response" value={d?.avg_first_response_hours == null ? "—" : d.avg_first_response_hours + "h"} />
-              <Stat label="Active leads" value={String(d?.active_leads ?? "—")} />
+              <Stat label="Conversion rate" value={d && pct(d.conversion_rate)} />
+              <Stat label="Avg. first response" value={d && (d.avg_first_response_hours == null ? "—" : d.avg_first_response_hours + "h")} />
+              <Stat label="Active leads" value={d && String(d.active_leads)} />
             </View>
             <StatusBars counts={counts} filter={filter} onPick={pick} />
           </Hero>
@@ -107,9 +110,13 @@ export default function Home() {
             <View className="flex-row items-start justify-between">
               <Title title="Today's" sub="Follow-ups" />
               <View className="flex-row items-baseline gap-1.5">
-                <Text weight="light" className="text-[44px] leading-[48px]">
-                  {today.data ? left : "–"}
-                </Text>
+                {today.data ? (
+                  <Text weight="light" className="text-[44px] leading-[48px]">
+                    {left}
+                  </Text>
+                ) : (
+                  <Skeleton width={36} height={38} radius={12} style={{ marginBottom: 5 }} />
+                )}
                 <Text weight="medium" className="text-[13px] text-muted-foreground">
                   left
                 </Text>
@@ -134,9 +141,13 @@ export default function Home() {
                   By status
                 </Text>
               </Text>
-              <Text weight="medium" className="text-[13px] text-brand-ink">
-                {recent.data ? `${recent.data.count} shown` : ""}
-              </Text>
+              {recent.data ? (
+                <Text weight="medium" className="text-[13px] text-brand-ink">
+                  {`${recent.data.count} shown`}
+                </Text>
+              ) : (
+                <Skeleton width={56} height={12} color={INK} />
+              )}
             </View>
             <View className="flex-row flex-wrap gap-2">
               {(["All", ...STATUSES] as const).map((s) => {
@@ -238,9 +249,13 @@ function Bar({ i, status, count, share, on, dim, onPress }: { i: number; status:
     <Pressable accessibilityRole="button" accessibilityLabel={`${status}, ${count ?? 0}`} accessibilityState={{ selected: on }} onPress={onPress} className="h-full flex-1 justify-end gap-2.5">
       <Animated.View style={[{ minHeight: 56, opacity: dim ? 0.45 : 1 }, grow]}>
         <View className={`flex-1 items-center rounded-tile py-3 ${on ? "bg-foreground" : "bg-card"}`}>
-          <Text weight="light" className={`text-xl ${on ? "text-background" : "text-foreground"}`}>
-            {count ?? ""}
-          </Text>
+          {count == null ? (
+            <Skeleton width={22} height={16} style={{ marginTop: 4 }} />
+          ) : (
+            <Text weight="light" className={`text-xl ${on ? "text-background" : "text-foreground"}`}>
+              {count}
+            </Text>
+          )}
         </View>
       </Animated.View>
       <View className="items-center">
@@ -277,7 +292,7 @@ function OverdueCard({ leads }: { leads?: Lead[] }) {
         </View>
       </View>
       {!leads ? (
-        <Skeleton width="70%" height={26} color="rgba(27,27,27,0.12)" />
+        <Skeleton width="70%" height={26} color={INK} />
       ) : lead ? (
         <Animated.View key={lead.id} entering={FadeIn.duration(250)}>
           <Pressable accessibilityRole="button" onPress={() => openLead(lead)}>

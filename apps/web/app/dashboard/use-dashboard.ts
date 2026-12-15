@@ -39,7 +39,10 @@ import { useLeadDialog } from "@/hooks/use-lead-dialog"
 // Back lands on it. Dashboard, the default, has no param.
 const slug = (v: number) => NAV[v][0].toLowerCase()
 const tabOf = (t: string | null) =>
-  Math.max(0, NAV.findIndex((_, v) => slug(v) === t))
+  Math.max(
+    0,
+    NAV.findIndex((_, v) => slug(v) === t)
+  )
 
 export function useDashboard() {
   const user = useSession()
@@ -300,8 +303,14 @@ export function useDashboard() {
     onCreated: () => pickFilter("All"),
   })
 
+  // Optimistic: the tick flips at once; the server's reply confirms it, and
+  // a failure puts it back.
   const toggleFu = async (lead: Lead) => {
     const done = !lead.follow_up_done_at
+    merge({
+      ...lead,
+      follow_up_done_at: done ? new Date().toISOString() : null,
+    })
     try {
       await got(
         putApiLead({ path: { id: lead.id }, body: { follow_up_done: done } }),
@@ -310,6 +319,7 @@ export function useDashboard() {
       if (done) toast.success("Follow-up done.")
       refresh()
     } catch (error) {
+      merge(lead)
       toastFailure(error)
     }
   }

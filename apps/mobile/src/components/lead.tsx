@@ -4,9 +4,11 @@ import type { ReactNode } from "react"
 import { Pressable, View, type ViewProps } from "react-native"
 
 import { CheckIcon } from "@/components/icons"
+import { Skeleton } from "@/components/screen"
 import { Text } from "@/components/text"
 import { toast } from "@/components/toast"
 import { ApiError, put, refreshLeads } from "@/lib/api"
+import { queryClient } from "@/lib/query"
 import { ago, hhmm, initials, inr, lastAt, nextOf } from "@/lib/format"
 import { DOT, type Status } from "@/lib/leads"
 import { Dark, useScheme, useTokens } from "@/lib/theme"
@@ -64,13 +66,18 @@ export function Title({ title, sub, big }: { title: string; sub: string; big?: b
 }
 
 /** A label above a big light number, as the hero's callouts. */
-export function Stat({ label, value }: { label: string; value: string }) {
+/** A small figure under its label; a skeleton while `value` is still loading. */
+export function Stat({ label, value }: { label: string; value?: string }) {
   return (
     <View className="gap-1">
       <Text className="text-xs text-muted-foreground">{label}</Text>
-      <Text weight="light" className="text-xl">
-        {value}
-      </Text>
+      {value === undefined ? (
+        <Skeleton width={56} height={18} style={{ marginVertical: 3 }} />
+      ) : (
+        <Text weight="light" className="text-xl">
+          {value}
+        </Text>
+      )}
     </View>
   )
 }
@@ -116,15 +123,22 @@ export function LeadRow({ lead: l, onCard }: { lead: Lead; onCard?: boolean }) {
 }
 
 /** Tick a follow-up off, or reopen it; every list reloads from the server's answer. */
+/** Ticks today's follow-up off (or reopens it) on screen at once; the server's reply confirms it, and a failure
+ *  puts the tick back. */
 export async function toggleFollowUp(l: Lead) {
   const done = !l.follow_up_done_at
+  const key = ["follow-ups", "today"]
+  const flip = (at: string | null) => queryClient.setQueryData<Lead[]>(key, (list) => list?.map((x) => (x.id === l.id ? { ...x, follow_up_done_at: at } : x)))
+  await queryClient.cancelQueries({ queryKey: key }) // a refetch already on its way would undo the flip
+  flip(done ? new Date().toISOString() : null)
   try {
     await put<Lead>(`/api/leads/${l.id}/`, { follow_up_done: done })
-    refreshLeads(l.id)
     toast(done ? "Follow-up done." : "Follow-up reopened.")
   } catch (e) {
+    flip(l.follow_up_done_at ?? null)
     toast(e instanceof ApiError ? e.message : String(e), "error")
   }
+  refreshLeads(l.id)
 }
 
 /** A follow-up row: avatar, name · company, status and latest note, the time, and the tick. */

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 import { ArrowRightIcon, CalendarIcon, ChartIcon, CloseIcon, HomeIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon, UsersIcon } from "@/components/icons"
 import { Dot, openLead } from "@/components/lead"
-import { useTabBar } from "@/components/screen"
+import { Skeleton, useTabBar } from "@/components/screen"
 import { Text } from "@/components/text"
 import { get, type Page } from "@/lib/api"
 import { DOT } from "@/lib/leads"
@@ -162,6 +162,13 @@ function Panel({ onClose }: { onClose: () => void }) {
         </View>
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 8, paddingBottom: insets.bottom + 24 }}>
+        {found.isPending && (
+          <View className="gap-1.5 px-1 pt-4">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} width="100%" height={52} radius={18} />
+            ))}
+          </View>
+        )}
         {!shown.length && !found.isFetching && <Text className="px-4 py-8 text-center text-sm text-muted-foreground">{`Nothing matches “${query}”.`}</Text>}
         {shown.map((g) => (
           <View key={g.heading} className="pt-2">
