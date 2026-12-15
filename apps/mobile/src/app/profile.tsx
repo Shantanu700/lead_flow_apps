@@ -53,19 +53,17 @@ export default function Profile() {
             <Text weight="medium" className="text-[13px] text-muted-foreground">
               Theme
             </Text>
-            <View className="self-start">
-              <Segmented<Choice>
-                fill
-                label="Theme"
-                value={choice}
-                onChange={set}
-                options={[
-                  { value: "system", label: "System" },
-                  { value: "light", label: "Light" },
-                  { value: "dark", label: "Dark" },
-                ]}
-              />
-            </View>
+            <Segmented<Choice>
+              fill
+              label="Theme"
+              value={choice}
+              onChange={set}
+              options={[
+                { value: "system", label: "System" },
+                { value: "light", label: "Light" },
+                { value: "dark", label: "Dark" },
+              ]}
+            />
           </Card>
         </Rise>
         <Rise i={2}>
@@ -79,7 +77,7 @@ export default function Profile() {
           <Text weight="light" accessibilityRole="header" className="text-2xl">
             Log out of LeadFlow?
           </Text>
-          <Text className="text-sm text-muted-foreground">You'll need your email and password to sign back in.</Text>
+          <Text className="text-sm text-muted-foreground">You&apos;ll need your email and password to sign back in.</Text>
           <PrimaryButton
             label="Log out"
             busyLabel="Logging out…"

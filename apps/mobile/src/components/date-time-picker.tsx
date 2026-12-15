@@ -179,6 +179,8 @@ function Month({ value, onPick }: { value: Date; onPick: (day: Date) => void }) 
 const DIAL = 224
 const RING = 86 // radius of the numbers
 const BUBBLE = 36
+const MARK = 32 // a number's box; set in dp, since NativeWind's rem is 14 and size-8 would be 28
+const PIVOT = 8
 
 /** The web's clock dial. The hour and minute boxes switch the dial between the two; tap or drag on the dial to
  *  pick, and picking the hour moves on to the minutes. The hand turns to each pick, except while dragging. */
@@ -269,14 +271,14 @@ function TimeDial({ value, onChange }: { value: Date; onChange: (d: Date) => voi
             <View className="absolute bg-primary" style={{ left: DIAL / 2 - 1, top: DIAL / 2 - RING, width: 2, height: RING }} />
             <View className="absolute rounded-full bg-primary" style={{ left: DIAL / 2 - BUBBLE / 2, top: DIAL / 2 - RING - BUBBLE / 2, width: BUBBLE, height: BUBBLE }} />
           </Animated.View>
-          <View className="absolute size-2 rounded-full bg-primary" style={{ left: DIAL / 2 - 4, top: DIAL / 2 - 4 }} />
+          <View className="absolute rounded-full bg-primary" style={{ width: PIVOT, height: PIVOT, left: (DIAL - PIVOT) / 2, top: (DIAL - PIVOT) / 2 }} />
           {/* Numbers; the set fades in when the dial switches units. */}
           <Animated.View key={unit} entering={FadeIn.duration(200)} style={{ position: "absolute", inset: 0 }}>
             {marks.map((n, i) => {
               const rad = ((i + (unit === "hour" ? 1 : 0)) * 30 * Math.PI) / 180
               const on = n === current
               return (
-                <View key={n} className="absolute size-8 items-center justify-center" style={{ left: DIAL / 2 + RING * Math.sin(rad) - 16, top: DIAL / 2 - RING * Math.cos(rad) - 16 }}>
+                <View key={n} className="absolute items-center justify-center" style={{ width: MARK, height: MARK, left: DIAL / 2 + RING * Math.sin(rad) - MARK / 2, top: DIAL / 2 - RING * Math.cos(rad) - MARK / 2 }}>
                   <Text weight={on ? "medium" : "regular"} className={`text-sm ${on ? "text-primary-foreground" : "text-foreground"}`}>
                     {unit === "hour" ? n : pad(n)}
                   </Text>
