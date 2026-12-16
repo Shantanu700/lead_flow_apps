@@ -162,31 +162,33 @@ export function BellButton() {
               Nothing yet.
             </div>
           )}
-          {inbox.rows.map((n) => (
-            <DropdownMenuItem
-              key={n.id}
-              onClick={() => inbox.open(n)}
-              className="items-start"
-            >
-              <span
-                className={cn(
-                  "mt-1.5 size-2 flex-none rounded-full",
-                  n.read_at ? "bg-transparent" : "bg-highlight"
-                )}
-              />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className={cn("truncate", !n.read_at && "font-medium")}>
-                  {n.title}
+          <div className="max-h-80 overflow-y-auto">
+            {inbox.rows.map((n) => (
+              <DropdownMenuItem
+                key={n.id}
+                onClick={() => inbox.open(n)}
+                className="items-start"
+              >
+                <span
+                  className={cn(
+                    "mt-1.5 size-2 flex-none rounded-full",
+                    n.read_at ? "bg-transparent" : "bg-highlight"
+                  )}
+                />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className={cn("truncate", !n.read_at && "font-medium")}>
+                    {n.title}
+                  </span>
+                  <span className="truncate text-xs font-normal text-muted-foreground">
+                    {n.body}
+                  </span>
                 </span>
-                <span className="truncate text-xs font-normal text-muted-foreground">
-                  {n.body}
+                <span className="flex-none text-xs text-muted-foreground">
+                  {ago(n.created_at)}
                 </span>
-              </span>
-              <span className="flex-none text-xs text-muted-foreground">
-                {ago(n.created_at)}
-              </span>
-            </DropdownMenuItem>
-          ))}
+              </DropdownMenuItem>
+            ))}
+          </div>
           {inbox.unread > 0 && (
             <DropdownMenuItem onClick={inbox.markAllRead}>
               Mark all as read
