@@ -41,6 +41,7 @@ the phone.
 | --- | --- |
 | `apps/web` | Web app: Next.js 16, React 19, Tailwind CSS 4, shadcn/ui and GSAP, deployed to Cloudflare Workers with vinext |
 | `apps/mobile` | Android app: Expo SDK 58, React Native 0.88, Expo Router, NativeWind 4, Reanimated 4, Zustand and TanStack Query |
+| `apps/cron` | Cloudflare Worker that asks the API for due notifications every 15 minutes |
 
 Screens → the LeadFlow API (Django on Render, Postgres on Supabase). The web app reaches it through its own Worker,
 which forwards `/api/` and `/core/` to Render.
@@ -57,6 +58,10 @@ which forwards `/api/` and `/core/` to Render.
 - **Follow-ups.** Today (tick them off), upcoming and overdue. "Today" is worked out in Asia/Kolkata time.
 - **Reports.** Revenue won by week, month or quarter, the win rate against the previous period, the funnel and
   lead sources, with a CSV export (a download on the web, the share sheet on Android).
+- **Notifications** on Android and the web, through Firebase Cloud Messaging, each also kept in an inbox under
+  the bell: a 9 am summary of today's and overdue follow-ups, a reminder 5 to 20 minutes before a follow-up, a nudge
+  when a new lead has had no note for 4 hours, and a note added to your lead by a teammate. Tapping one opens
+  the lead or tab. The web asks for permission only from the bell's "Turn on notifications".
 - **Search** finds a lead, opens a tab, adds a lead or switches the theme. On the web it opens with ⌘K /
   Ctrl+K; on Android it is the search bar on Home and Leads.
 - **Light and dark themes.** Both apps take their colours from the web app's `globals.css`.
@@ -71,8 +76,8 @@ How the API differs from the brief's suggested contract:
 - `GET /api/leads/` is paginated (`page`, `page_size` up to 50) and takes `status`, `q` and
   `ordering=recent|value|name`.
 - Leads also carry an estimated `value` (₹) and a `source`.
-- Extra endpoints: `/api/follow-ups/overdue/`, `/api/follow-ups/upcoming/`, and each tab's figures at
-  `/api/stats/dashboard|leads|reports/`.
+- Extra endpoints: `/api/follow-ups/overdue/`, `/api/follow-ups/upcoming/`, each tab's figures at
+  `/api/stats/dashboard|leads|reports/`, and the notifications inbox and devices at `/api/notifications/`.
 - Sign-in is required (the brief made it optional), and a demo account is seeded.
 
 ## Run
@@ -176,7 +181,10 @@ gh release create v1.0.0 leadflow.apk SHA256SUMS --title "LeadFlow for Android 1
 - Android only. The APK targets 64-bit ARM phones and is signed with a development key for evaluation, not a Play
   Store key. iOS is not built or tested.
 - One shared team list: every signed-in user sees and edits the same leads. There are no roles.
-- No notifications yet: follow-ups show in the apps, but nothing is pushed to the phone.
+- Scheduled notifications run from 7:30 am to 9:15 pm India time, since each run wakes the free Render server.
+  Follow-ups due overnight are in the 9 am summary.
+- Building the Android app needs `apps/mobile/google-services.json` from the Firebase project. It is not in the
+  repo.
 - The sample data is dated relative to when it was loaded. `freshen_dates` in the backend moves it up to today.
 - The web app was tested in a real browser at desktop and phone widths with Playwright scripts, run locally and not
   part of this repo. The backend has a pytest suite.
