@@ -12,9 +12,16 @@ import { StatusBar } from "expo-status-bar"
 import { useEffect } from "react"
 
 import { Toaster } from "@/components/toast"
+import { usePush } from "@/lib/push"
 import { queryClient } from "@/lib/query"
 import { useSession } from "@/lib/session"
 import { Themed, useScheme, useTheme, useTokens } from "@/lib/theme"
+
+/** Push registration and notification taps, while signed in. */
+function Push() {
+  usePush()
+  return null
+}
 
 export default function RootLayout() {
   const [fontsReady] = useFonts({ PlusJakartaSans_300Light, PlusJakartaSans_400Regular, PlusJakartaSans_500Medium })
@@ -44,8 +51,10 @@ export default function RootLayout() {
             <Stack.Screen name="lead/new" />
             <Stack.Screen name="lead/[id]" />
             <Stack.Screen name="profile" />
+            <Stack.Screen name="notifications" />
           </Stack.Protected>
         </Stack>
+        {signedIn && <Push />}
         <Toaster />
       </Themed>
     </QueryClientProvider>

@@ -6,7 +6,7 @@ import { Pressable, RefreshControl, View } from "react-native"
 import Animated, { FadeIn, useAnimatedScrollHandler, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from "react-native-reanimated"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
-import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons"
+import { ArrowLeftIcon, ArrowRightIcon, BellIcon } from "@/components/icons"
 import { Dot, Empty, FollowUpRow, Hero, LeadRow, openLead, Stat, Title } from "@/components/lead"
 import { Logo } from "@/components/logo"
 import { Capped, Rise, RoundButton, Skeleton, usePull } from "@/components/screen"
@@ -16,6 +16,7 @@ import { get, type Page } from "@/lib/api"
 import { initials, inr, overdueNote, pct, weekday } from "@/lib/format"
 import { DOT, STATUSES, type Status } from "@/lib/leads"
 import { ENTER, SLIDE } from "@/lib/motion"
+import { useInbox } from "@/lib/push"
 import { useSession } from "@/lib/session"
 import { useTokens } from "@/lib/theme"
 
@@ -23,6 +24,26 @@ const HIDE = 64 // the logo row, 52 + 12
 const HEADER = HIDE + 48 + 12
 
 /** The Dashboard: the pipeline hero, the overdue card, today's follow-ups, the status filter and recent leads. */
+/** The inbox's button, with how many notifications are unread. */
+function Bell() {
+  const t = useTokens()
+  const unread = useInbox().data?.pages[0].unread ?? 0
+  return (
+    <View>
+      <RoundButton size={48} bg={t.background} label={unread ? `Notifications, ${unread} unread` : "Notifications"} onPress={() => router.push("/notifications")}>
+        <BellIcon />
+      </RoundButton>
+      {unread > 0 && (
+        <View pointerEvents="none" className="absolute -right-0.5 -top-0.5 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1" style={{ borderWidth: 2, borderColor: t.card }}>
+          <Text weight="medium" className="text-[10px] leading-[12px] text-primary-foreground">
+            {unread > 9 ? "9+" : unread}
+          </Text>
+        </View>
+      )}
+    </View>
+  )
+}
+
 /** Skeleton colour on the peach and brand cards, whose text is near-black. */
 const INK = "rgba(27,27,27,0.12)"
 
@@ -211,11 +232,14 @@ export default function Home() {
               <Logo small />
               <Text className="text-[13px] text-muted-foreground">{weekday(new Date())}</Text>
             </View>
-            <RoundButton size={48} bg={t.attention} label="Profile" onPress={() => router.push("/profile")}>
-              <Text weight="medium" className="text-[15px] text-attention-foreground">
-                {initials(user?.name || user?.email || "")}
-              </Text>
-            </RoundButton>
+            <View className="flex-row items-center gap-2">
+              <Bell />
+              <RoundButton size={48} bg={t.attention} label="Profile" onPress={() => router.push("/profile")}>
+                <Text weight="medium" className="text-[15px] text-attention-foreground">
+                  {initials(user?.name || user?.email || "")}
+                </Text>
+              </RoundButton>
+            </View>
           </Animated.View>
           <SearchBar onOpen={() => setSearching(true)} />
         </Rise>

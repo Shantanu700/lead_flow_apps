@@ -95,10 +95,16 @@ export async function signIn(path: "/core/login/" | "/core/register/", body: Rec
   useSession.getState().set({ user: data, jar })
 }
 
-/** Ends the session on the server (best effort), then forgets it here. */
+/** This phone's FCM token once registered (lib/push.ts), so sign-out can stop its pushes. */
+export const device = { token: "" }
+
+/** Ends the session on the server (best effort), then forgets it here. The phone's push token goes first, while
+ *  the session still works, so a signed-out phone gets no more of this account's notifications. */
 export async function signOut() {
   const session = useSession.getState().session
+  if (session && device.token) await call("DELETE", "/api/notifications/devices/", { token: device.token }, session.jar).catch(() => {})
   if (session) await call("DELETE", "/core/login/", undefined, session.jar).catch(() => {})
+  device.token = ""
   forget()
 }
 

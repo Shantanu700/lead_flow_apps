@@ -1,0 +1,10 @@
+// Deploy from this folder: bunx wrangler deploy. Once: bunx wrangler secret put CRON_SECRET (same value as on Render).
+{
+  "name": "leadflow-cron",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // UTC: 02:00-15:45, which is 7:30 am to 9:15 pm India time.
+  "triggers": { "crons": ["*/15 2-15 * * *"] },
+  "vars": { "API_URL": "https://leadflow-api-rbtz.onrender.com" },
+}

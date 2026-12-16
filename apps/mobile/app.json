@@ -2,7 +2,7 @@
   "expo": {
     "name": "LeadFlow",
     "slug": "leadflow",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "leadflow",
@@ -15,7 +15,8 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.leadflow.app",
-      "versionCode": 3
+      "versionCode": 4,
+      "googleServicesFile": "./google-services.json"
     },
     "plugins": [
       "expo-router",
@@ -31,6 +32,7 @@
           }
         }
       ],
+      "expo-notifications",
       "expo-secure-store",
       "expo-sharing",
       "expo-status-bar"
