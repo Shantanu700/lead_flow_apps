@@ -198,23 +198,6 @@ export function useDashboard() {
 
   const { odDir, ...overdueCard } = useOverdueCard({ overdue, contextSafe })
 
-  const pending = [...overdue, ...today.filter((l) => !l.follow_up_done_at)]
-  // List, filter, period, overdue-card and bell animations.
-  useDashboardMotion({
-    contentRef,
-    odRef: overdueCard.odRef,
-    period,
-    list,
-    filter,
-    od: overdueCard.od,
-    pendingCount: pending.length,
-    rollTexts,
-    chipFromRef: chipFrom,
-    rollOnListRef: rollOnList,
-    odDirRef: odDir,
-    rowsStateRef: rowsState,
-  })
-
   // ⌘K / Ctrl+K opens the palette from anywhere on the dashboard.
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -314,6 +297,22 @@ export function useDashboard() {
   }
   const inbox = useInbox({ ready, openTarget })
 
+  // List, filter, period, overdue-card and bell animations.
+  useDashboardMotion({
+    contentRef,
+    odRef: overdueCard.odRef,
+    period,
+    list,
+    filter,
+    od: overdueCard.od,
+    unread: inbox.unread,
+    rollTexts,
+    chipFromRef: chipFrom,
+    rollOnListRef: rollOnList,
+    odDirRef: odDir,
+    rowsStateRef: rowsState,
+  })
+
   const leadDialog = useLeadDialog({
     save,
     merge,
@@ -377,7 +376,6 @@ export function useDashboard() {
     load,
     refresh,
     go,
-    pending,
     todayShort,
     fuLeft,
     countOf,
