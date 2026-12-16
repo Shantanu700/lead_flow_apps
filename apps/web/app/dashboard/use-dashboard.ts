@@ -165,7 +165,7 @@ export function useDashboard() {
   }, [])
 
   // View switching: morph, roll and slide (hooks/use-view-morph.ts).
-  const { go, contextSafe, freezeRolls, rollTexts } = useViewMorph({
+  const { go, contextSafe, freezeRolls, rollTexts, waiting } = useViewMorph({
     contentRef,
     view,
     setView,
@@ -365,6 +365,7 @@ export function useDashboard() {
     view,
     nav,
     ready,
+    waiting,
     dash,
     leadStats,
     today,

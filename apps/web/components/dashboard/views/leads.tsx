@@ -109,7 +109,10 @@ export function LeadsView() {
                       : "bg-card text-foreground"
                   )}
                 >
-                  <span className="text-[32px] leading-none font-light tabular-nums">
+                  <span
+                    data-sk
+                    className="text-[32px] leading-none font-light tabular-nums"
+                  >
                     {countOf(name, leadStats?.by_status)}
                   </span>
                   <span className="flex min-w-0 items-center gap-1.5 overflow-hidden text-xs font-medium text-ellipsis whitespace-nowrap">
@@ -124,6 +127,7 @@ export function LeadsView() {
         <RailNotch
           title={"Leads"}
           sub={`${countOf("All", leadStats?.by_status)} total`}
+          subIsData
         />
         <Notch corner="tr" className="flex items-center gap-2">
           <Actions orange={<AddButton />} />

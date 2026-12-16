@@ -99,7 +99,7 @@ export function LeadTable({
           </div>
         ))}
         {rows.length === 0 && (
-          <div className="px-4 py-7 text-sm text-muted-foreground">
+          <div data-empty className="px-4 py-7 text-sm text-muted-foreground">
             No leads match this filter.
           </div>
         )}

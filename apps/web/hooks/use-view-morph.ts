@@ -47,6 +47,17 @@ export function useViewMorph({
     new Map()
   )
   const switching = React.useRef(false)
+  // The old tab has left but the new tab's data isn't in yet: the page shows
+  // a spinner. Set a beat late, so a quick fetch never flashes it.
+  const [waiting, setWaiting] = React.useState(false)
+  const arrive = (loaded: Promise<void>, then: () => void) => {
+    const t = setTimeout(() => setWaiting(true), 120)
+    void loaded.then(() => {
+      clearTimeout(t)
+      setWaiting(false)
+      then()
+    })
+  }
   // Text copies live on <body>; never leave them behind if the page unmounts.
   React.useEffect(() => {
     const g = ghosts.current
@@ -378,7 +389,7 @@ export function useViewMorph({
       // Fetch while the old tab exits, so the morph lands on real figures.
       const loaded = load(next)
       const grid = contentRef.current
-      if (reduceMotion() || !grid) return void loaded.then(() => setView(next))
+      if (reduceMotion() || !grid) return arrive(loaded, () => setView(next))
       switching.current = true
       gsap.set(grid, { overflow: "hidden" })
 
@@ -406,7 +417,7 @@ export function useViewMorph({
           prevIds.current = new Set(kept.map(idOf))
           attFrom.current = shapeEls.find((el) => idOf(el) === "notch-att")
             ?.dataset.notch
-          loaded.then(() => {
+          arrive(loaded, () => {
             switching.current = false
             setView(next)
           })
@@ -422,5 +433,5 @@ export function useViewMorph({
       )
     })()
 
-  return { go, contextSafe, freezeRolls, rollTexts }
+  return { go, contextSafe, freezeRolls, rollTexts, waiting }
 }

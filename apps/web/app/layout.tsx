@@ -4,6 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
+import { TopLoader } from "@/components/top-loader"
 import { cn } from "@/lib/utils"
 
 const fontSans = Plus_Jakarta_Sans({
@@ -38,6 +39,7 @@ export default function RootLayout({
           {/* Top centre: clear of the lead panel's Save button (bottom
               right) and the phone tab bar (bottom). */}
           <Toaster position="top-center" />
+          <TopLoader />
         </ThemeProvider>
       </body>
     </html>
