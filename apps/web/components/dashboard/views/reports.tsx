@@ -211,6 +211,7 @@ export function ReportsView() {
               <span className="text-[13px] font-medium">Win rate</span>
               <span
                 data-roll="win-note"
+                data-sk
                 className="text-sm text-attention-foreground/70"
               >
                 {winNote}
@@ -218,6 +219,7 @@ export function ReportsView() {
             </div>
             <span
               data-roll="win"
+              data-sk
               className="text-5xl leading-none font-light tabular-nums"
             >
               {pct(rep.win_rate)}
@@ -268,7 +270,10 @@ export function ReportsView() {
                   }}
                 />
               </span>
-              <span className="text-right text-[15px] font-light tabular-nums">
+              <span
+                data-sk
+                className="text-right text-[15px] font-light tabular-nums"
+              >
                 {mode === "Count" ? funnel[name] : money(funnel[name])}
               </span>
             </div>
@@ -284,7 +289,11 @@ export function ReportsView() {
             subClass="opacity-70"
             subRoll="src-sub"
           />
-          <span data-roll="src-leads" className="text-[13px] font-medium">
+          <span
+            data-roll="src-leads"
+            data-sk
+            className="text-[13px] font-medium"
+          >
             {rep.leads} leads
           </span>
         </div>
@@ -305,7 +314,7 @@ export function ReportsView() {
         </div>
         <div className="flex flex-col gap-2.5">
           {rep.sources.length === 0 && (
-            <span className="text-sm opacity-70">
+            <span data-empty className="text-sm opacity-70">
               No leads came in this {period.toLowerCase()}.
             </span>
           )}

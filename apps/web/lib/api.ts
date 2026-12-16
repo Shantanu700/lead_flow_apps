@@ -8,9 +8,28 @@ import { getCoreCsrf } from "@/src/client/sdk.gen"
 export const API_BASE =
   process.env.NEXT_PUBLIC_API_URL ?? "https://localhost:8011"
 
+// Requests in flight, for the top progress bar (components/top-loader.tsx).
+let inFlight = 0
+const watchers = new Set<() => void>()
+const bump = (n: number) => {
+  inFlight += n
+  watchers.forEach((w) => w())
+}
+export const apiBusy = {
+  subscribe: (w: () => void) => {
+    watchers.add(w)
+    return () => void watchers.delete(w)
+  },
+  get: () => inFlight > 0,
+}
+const counted: typeof fetch = (...args) => {
+  bump(1)
+  return fetch(...args).finally(() => bump(-1))
+}
+
 // The session is a `sessionid` cookie on the API origin; fetch's default
 // `same-origin` credentials would drop it.
-client.setConfig({ baseUrl: API_BASE, credentials: "include" })
+client.setConfig({ baseUrl: API_BASE, credentials: "include", fetch: counted })
 
 const UNSAFE = new Set(["POST", "PUT", "PATCH", "DELETE"])
 let csrfToken: Promise<string> | null = null

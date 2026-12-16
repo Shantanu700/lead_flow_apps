@@ -5,154 +5,159 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-highlight: var(--highlight);
-    --color-attention: var(--attention);
-    --color-attention-foreground: var(--attention-foreground);
-    --color-brand-ink: var(--brand-ink);
-    --color-brand-surface: var(--brand-surface);
-    --color-primary-hover: var(--primary-hover);
-    --color-status-new: var(--status-new);
-    --color-status-contacted: var(--status-contacted);
-    --color-status-qualified: var(--status-qualified);
-    --color-status-proposal: var(--status-proposal);
-    --color-status-won: var(--status-won);
-    --color-status-lost: var(--status-lost);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    /* Radius scale (munim rules): sm badges, md rows/chips, lg nested blocks,
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-highlight: var(--highlight);
+  --color-attention: var(--attention);
+  --color-attention-foreground: var(--attention-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-surface: var(--brand-surface);
+  --color-primary-hover: var(--primary-hover);
+  --color-status-new: var(--status-new);
+  --color-status-contacted: var(--status-contacted);
+  --color-status-qualified: var(--status-qualified);
+  --color-status-proposal: var(--status-proposal);
+  --color-status-won: var(--status-won);
+  --color-status-lost: var(--status-lost);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  /* Radius scale (munim rules): sm badges, md rows/chips, lg nested blocks,
        xl top-level panels. 2xl–4xl clamp to the 32px ceiling. */
-    --radius-sm: 0.75rem;
-    --radius-md: 1.125rem;
-    --radius-lg: 1.5rem;
-    --radius-xl: 2rem;
-    --radius-2xl: 2rem;
-    --radius-3xl: 2rem;
-    --radius-4xl: 2rem;
-    --radius-pill: 999px;
-    /* Every interactive surface (buttons, menu items, nav rows): rounded-control */
-    --radius-control: var(--radius-pill);
-    /* The only gap between panels and cards: gap-panel, p-panel */
-    --spacing-panel: 6px;
-    /* Motion curves (Emil Kowalski's set): stronger than Tailwind's defaults.
+  --radius-sm: 0.75rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2rem;
+  --radius-4xl: 2rem;
+  --radius-pill: 999px;
+  /* Every interactive surface (buttons, menu items, nav rows): rounded-control */
+  --radius-control: var(--radius-pill);
+  /* The only gap between panels and cards: gap-panel, p-panel */
+  --spacing-panel: 6px;
+  /* Motion curves (Emil Kowalski's set): stronger than Tailwind's defaults.
        ease-out for things entering/leaving, ease-in-out for on-screen movement. */
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-    /* Long, settling glide (iOS drawer curve) for size changes that should feel calm. */
-    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Long, settling glide (iOS drawer curve) for size changes that should feel calm. */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root {
-    /* LeadFlow palette: the VANTA reference (see DESIGN.md) */
-    --background: oklch(0.959 0.003 286.3); /* #F1F1F3 canvas */
-    --foreground: oklch(0.222 0 0); /* #1B1B1B ink */
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.222 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.222 0 0);
-    --primary: oklch(0.669 0.202 34.8); /* #F75831 — exact reference orange. White text is 3.3:1 (below AA 4.5:1 for small text), chosen deliberately */
-    --primary-hover: oklch(0.615 0.193 35.2); /* #E04A22 */
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.932 0.012 276.1); /* #E6E8F1 */
-    --secondary-foreground: oklch(0.222 0 0);
-    --muted: oklch(0.959 0.003 286.3);
-    --muted-foreground: oklch(0.512 0.014 275.9); /* #64666F, 5:1 on canvas */
-    --accent: oklch(0.959 0.003 286.3);
-    --accent-foreground: oklch(0.222 0 0);
-    /* Text on large orange (brand) surfaces: 5.25:1. Not redefined in .dark, so it stays ink in both themes. */
-    --brand-ink: oklch(0.222 0 0);
-    /* Large orange fields (the /auth brand panel): the brand orange deepened 8%
+  /* LeadFlow palette: the VANTA reference (see DESIGN.md) */
+  --background: oklch(0.959 0.003 286.3); /* #F1F1F3 canvas */
+  --foreground: oklch(0.222 0 0); /* #1B1B1B ink */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.222 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.222 0 0);
+  --primary: oklch(
+    0.669 0.202 34.8
+  ); /* #F75831 — exact reference orange. White text is 3.3:1 (below AA 4.5:1 for small text), chosen deliberately */
+  --primary-hover: oklch(0.615 0.193 35.2); /* #E04A22 */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.932 0.012 276.1); /* #E6E8F1 */
+  --secondary-foreground: oklch(0.222 0 0);
+  --muted: oklch(0.959 0.003 286.3);
+  --muted-foreground: oklch(0.512 0.014 275.9); /* #64666F, 5:1 on canvas */
+  --accent: oklch(0.959 0.003 286.3);
+  --accent-foreground: oklch(0.222 0 0);
+  /* Text on large orange (brand) surfaces: 5.25:1. Not redefined in .dark, so it stays ink in both themes. */
+  --brand-ink: oklch(0.222 0 0);
+  /* Large orange fields (the /auth brand panel): the brand orange deepened 8%
        towards ink, so a big area doesn't glare. #E5532F; ink on it 4.6:1. */
-    --brand-surface: oklch(0.634 0.188 34.9);
-    --highlight: oklch(0.669 0.202 34.8); /* #F75831 VANTA orange — dots, charts, large accents */
-    /* Attention panel: a soft peach (#F9D3C0), the brand orange's own hue as a
+  --brand-surface: oklch(0.634 0.188 34.9);
+  --highlight: oklch(
+    0.669 0.202 34.8
+  ); /* #F75831 VANTA orange — dots, charts, large accents */
+  /* Attention panel: a soft peach (#F9D3C0), the brand orange's own hue as a
        pastel, for blocks that deserve more notice. Not redefined in .dark, so it
        stays light in both themes: 13.5:1 against the dark canvas, 2.4:1 against
        primary, a 1.4:1 tint on white. Text on it is attention-foreground
        (12.4:1); secondary lines use it at 70% (5.4:1). */
-    --attention: oklch(0.895 0.05 48);
-    --attention-foreground: oklch(0.222 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.932 0.012 276.1); /* #E6E8F1 */
-    --input: oklch(0.827 0.003 286.3); /* #C6C6C8 */
-    --ring: oklch(0.669 0.202 34.8);
-    --chart-1: oklch(0.669 0.202 34.8);
-    --chart-2: oklch(0.313 0 0);
-    --chart-3: oklch(0.594 0.15 149.7);
-    --chart-4: oklch(0.608 0.157 268.3);
-    --chart-5: oklch(0.605 0.179 304.9);
-    /* Lead statuses: dot colour only; the status text is always shown */
-    --status-new: oklch(0.608 0.157 268.3); /* #5B7BE0 */
-    --status-contacted: oklch(0.605 0.179 304.9); /* #9B5FD6 */
-    --status-qualified: oklch(0.669 0.138 70.9); /* #C98418 */
-    --status-proposal: oklch(0.669 0.202 34.8); /* #F75831 */
-    --status-won: oklch(0.594 0.15 149.7); /* #24964A */
-    --status-lost: oklch(0.631 0.014 276); /* #878992 */
-    --radius: 1.5rem;
-    --shadow-card: 0 1px 2px rgb(27 27 27 / 0.04), 0 8px 24px rgb(27 27 27 / 0.05);
-    --sidebar: oklch(1 0 0);
-    --sidebar-foreground: oklch(0.222 0 0);
-    --sidebar-primary: oklch(0.669 0.202 34.8);
-    --sidebar-primary-foreground: oklch(1 0 0);
-    --sidebar-accent: oklch(0.959 0.003 286.3);
-    --sidebar-accent-foreground: oklch(0.222 0 0);
-    --sidebar-border: oklch(0.932 0.012 276.1);
-    --sidebar-ring: oklch(0.669 0.202 34.8);
+  --attention: oklch(0.895 0.05 48);
+  --attention-foreground: oklch(0.222 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.932 0.012 276.1); /* #E6E8F1 */
+  --input: oklch(0.827 0.003 286.3); /* #C6C6C8 */
+  --ring: oklch(0.669 0.202 34.8);
+  --chart-1: oklch(0.669 0.202 34.8);
+  --chart-2: oklch(0.313 0 0);
+  --chart-3: oklch(0.594 0.15 149.7);
+  --chart-4: oklch(0.608 0.157 268.3);
+  --chart-5: oklch(0.605 0.179 304.9);
+  /* Lead statuses: dot colour only; the status text is always shown */
+  --status-new: oklch(0.608 0.157 268.3); /* #5B7BE0 */
+  --status-contacted: oklch(0.605 0.179 304.9); /* #9B5FD6 */
+  --status-qualified: oklch(0.669 0.138 70.9); /* #C98418 */
+  --status-proposal: oklch(0.669 0.202 34.8); /* #F75831 */
+  --status-won: oklch(0.594 0.15 149.7); /* #24964A */
+  --status-lost: oklch(0.631 0.014 276); /* #878992 */
+  --radius: 1.5rem;
+  --shadow-card:
+    0 1px 2px rgb(27 27 27 / 0.04), 0 8px 24px rgb(27 27 27 / 0.05);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.222 0 0);
+  --sidebar-primary: oklch(0.669 0.202 34.8);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.959 0.003 286.3);
+  --sidebar-accent-foreground: oklch(0.222 0 0);
+  --sidebar-border: oklch(0.932 0.012 276.1);
+  --sidebar-ring: oklch(0.669 0.202 34.8);
 }
 
 .dark {
-    --background: oklch(0.178 0 0); /* #121212 */
-    --foreground: oklch(0.959 0.003 286.3);
-    --card: oklch(0.222 0 0); /* #1B1B1B */
-    --card-foreground: oklch(0.959 0.003 286.3);
-    --popover: oklch(0.222 0 0);
-    --popover-foreground: oklch(0.959 0.003 286.3);
-    --secondary: oklch(0.313 0 0); /* #313131 */
-    --secondary-foreground: oklch(0.959 0.003 286.3);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.705 0.022 267.2); /* #9AA0AE */
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.959 0.003 286.3);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --chart-2: oklch(0.827 0.003 286.3);
-    --sidebar: oklch(0.222 0 0);
-    --sidebar-foreground: oklch(0.959 0.003 286.3);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.959 0.003 286.3);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.28);
+  --background: oklch(0.178 0 0); /* #121212 */
+  --foreground: oklch(0.959 0.003 286.3);
+  --card: oklch(0.222 0 0); /* #1B1B1B */
+  --card-foreground: oklch(0.959 0.003 286.3);
+  --popover: oklch(0.222 0 0);
+  --popover-foreground: oklch(0.959 0.003 286.3);
+  --secondary: oklch(0.313 0 0); /* #313131 */
+  --secondary-foreground: oklch(0.959 0.003 286.3);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.705 0.022 267.2); /* #9AA0AE */
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.959 0.003 286.3);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --chart-2: oklch(0.827 0.003 286.3);
+  --sidebar: oklch(0.222 0 0);
+  --sidebar-foreground: oklch(0.959 0.003 286.3);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.959 0.003 286.3);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.28);
 }
 
 /* The one elevation: top-level panels only, never nested blocks */
@@ -163,13 +168,13 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+  }
 }
 
 /* ---- Frosted glass (CSS material only) ----
@@ -221,4 +226,55 @@
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* ---- Loading ----
+   The top bar (components/top-loader.tsx) slides across while requests run. */
+.top-loader-bar {
+  animation: top-loader 1.1s ease-in-out infinite;
+}
+@keyframes top-loader {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* First load: until the dashboard's data arrives its content grid carries
+   data-loading. Figures marked data-sk and empty-list messages marked
+   data-empty then show as pulsing placeholders, so nothing reads as a real
+   zero or a real "no leads". The text stays in place (only hidden) so the
+   layout doesn't jump when the data lands. */
+[data-loading] [data-sk],
+[data-loading] [data-empty] {
+  -webkit-text-fill-color: transparent;
+  background-color: color-mix(in oklab, currentColor 14%, transparent);
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+[data-loading] [data-sk] {
+  display: inline-block;
+  min-width: min(1.6em, 100%);
+  border-radius: 0.4em;
+}
+[data-loading] [data-empty] {
+  display: block;
+  min-height: 9rem;
+  border-radius: 18px;
+}
+@keyframes skeleton {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-loader-bar {
+    width: 100%;
+    animation: none;
+  }
+  [data-loading] [data-sk],
+  [data-loading] [data-empty] {
+    animation: none;
+  }
 }

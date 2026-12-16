@@ -72,7 +72,10 @@ export function FollowUpsView() {
             className="flex snap-x snap-mandatory [scrollbar-width:none] gap-2 overflow-x-auto overscroll-x-contain [&::-webkit-scrollbar]:hidden"
           >
             {today.length === 0 && (
-              <div className="flex h-[150px] w-full items-center rounded-[20px] bg-card px-5 text-sm text-muted-foreground">
+              <div
+                data-empty
+                className="flex h-[150px] w-full items-center rounded-[20px] bg-card px-5 text-sm text-muted-foreground"
+              >
                 No follow-ups today.
               </div>
             )}
@@ -122,7 +125,11 @@ export function FollowUpsView() {
             ))}
           </div>
         </Hero>
-        <RailNotch title={"Follow-ups"} sub={`${fuLeft} left today`} />
+        <RailNotch
+          title={"Follow-ups"}
+          sub={`${fuLeft} left today`}
+          subIsData
+        />
         {/* Phones swipe the strip instead. */}
         {!phone && <StripArrow dir={-1} />}
         {!phone && <StripArrow dir={1} />}
@@ -130,11 +137,14 @@ export function FollowUpsView() {
           <div className="box-border flex w-[280px] items-center justify-between gap-3 rounded-[28px] bg-attention px-[22px] py-4 text-attention-foreground">
             <span className="flex flex-col gap-0.5">
               <span className="text-[13px] font-medium">Done today</span>
-              <span className="text-[13px] opacity-70">
+              <span data-sk className="text-[13px] opacity-70">
                 {fuLeft} still to go
               </span>
             </span>
-            <span className="text-[40px] leading-none font-light tabular-nums">
+            <span
+              data-sk
+              className="text-[40px] leading-none font-light tabular-nums"
+            >
               {today.length - fuLeft}/{today.length}
             </span>
           </div>
@@ -164,7 +174,7 @@ export function FollowUpsView() {
         >
           <Title title="Upcoming" sub="Next 7 days" />
           {upcoming.length === 0 && (
-            <span className="px-1 text-sm text-muted-foreground">
+            <span data-empty className="px-1 text-sm text-muted-foreground">
               Nothing scheduled for the next 7 days.
             </span>
           )}
@@ -202,12 +212,17 @@ export function FollowUpsView() {
         >
           <div className="flex items-start justify-between">
             <Title title="Overdue" sub="Needs a reply" subClass="opacity-70" />
-            <span className="text-[44px] leading-none font-light tabular-nums">
+            <span
+              data-sk
+              className="text-[44px] leading-none font-light tabular-nums"
+            >
               {overdue.length}
             </span>
           </div>
           {overdue.length === 0 && (
-            <span className="text-sm opacity-70">Nothing overdue.</span>
+            <span data-empty className="text-sm opacity-70">
+              Nothing overdue.
+            </span>
           )}
           {overdue.map((o) => (
             <button

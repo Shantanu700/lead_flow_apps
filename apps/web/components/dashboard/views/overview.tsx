@@ -141,6 +141,7 @@ export function OverviewView() {
                     }}
                   >
                     <span
+                      data-sk
                       className={cn(
                         "font-light tabular-nums",
                         phone ? "text-xl" : "text-[28px]",
@@ -232,7 +233,7 @@ export function OverviewView() {
                 </span>
               </button>
             ) : (
-              <span className="text-[22px] leading-[1.2] font-light">
+              <span data-sk className="text-[22px] leading-[1.2] font-light">
                 Nothing overdue
                 <span className="block text-sm leading-[1.4] font-normal text-attention-foreground/70">
                   Every follow-up is on time.
@@ -264,7 +265,7 @@ export function OverviewView() {
         >
           <div className="flex items-start justify-between">
             <Title title="Today's" sub="Follow-ups" />
-            <div className="flex items-baseline gap-1.5">
+            <div data-sk className="flex items-baseline gap-1.5">
               <span className="text-[44px] leading-none font-light tabular-nums">
                 {fuLeft}
               </span>
@@ -279,7 +280,7 @@ export function OverviewView() {
             style={compact ? { maxHeight: 440 } : undefined}
           >
             {today.length === 0 && (
-              <span className="px-1 text-sm text-muted-foreground">
+              <span data-empty className="px-1 text-sm text-muted-foreground">
                 No follow-ups today.
               </span>
             )}
@@ -348,7 +349,9 @@ export function OverviewView() {
           <div className="flex items-start justify-between">
             <Title title="Filter" sub="By status" subClass="opacity-70" />
             <span className="text-[13px] font-medium">
-              <span data-roll="list-count">{list.count} shown</span>
+              <span data-roll="list-count" data-sk>
+                {list.count} shown
+              </span>
             </span>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -378,7 +381,7 @@ export function OverviewView() {
                   <span className="relative z-10 inline-flex items-center gap-[7px]">
                     {dot && <Dot color={dot} />}
                     {name}
-                    <span className="tabular-nums opacity-70">
+                    <span data-sk className="tabular-nums opacity-70">
                       {countOf(name)}
                     </span>
                   </span>
@@ -390,7 +393,10 @@ export function OverviewView() {
           <div className="flex items-end justify-between gap-3 border-t border-brand-ink/25 pt-4">
             <div className="flex flex-col gap-0.5">
               <span className="text-[13px] font-medium">Won this month</span>
-              <span className="text-[40px] leading-none font-light tabular-nums">
+              <span
+                data-sk
+                className="text-[40px] leading-none font-light tabular-nums"
+              >
                 {money(dash?.won_this_month ?? 0)}
               </span>
             </div>

@@ -67,7 +67,16 @@ export function StripArrow({ dir }: { dir: 1 | -1 }) {
   )
 }
 
-export function RailNotch({ title, sub }: { title: string; sub?: string }) {
+export function RailNotch({
+  title,
+  sub,
+  subIsData,
+}: {
+  title: string
+  sub?: string
+  /** The subtitle comes from the server: a placeholder until it loads. */
+  subIsData?: boolean
+}) {
   const { phone, rail, setRail, subVisible } = useDash()
   return (
     // Phones drop it: the tab bar shows where you are.
@@ -96,6 +105,7 @@ export function RailNotch({ title, sub }: { title: string; sub?: string }) {
         {sub && (
           <span
             data-roll="sub"
+            data-sk={subIsData || undefined}
             className="text-[13px] whitespace-nowrap text-muted-foreground"
             style={{
               display:
@@ -272,6 +282,7 @@ export function Callouts({
           </span>
           <span
             data-roll={"co-v" + i}
+            data-sk
             className="text-[28px] leading-none font-light tabular-nums"
           >
             {c.value}
@@ -288,6 +299,7 @@ export function BigNumber({ value: v }: { value: string }) {
     <span data-flip-id="big" className="inline-block">
       <span
         data-roll="big"
+        data-sk
         className="inline-block leading-none font-light tracking-[-0.03em] tabular-nums"
         style={{ fontSize: bigSize }}
       >

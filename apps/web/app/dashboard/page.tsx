@@ -5,6 +5,8 @@ import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import { Flip } from "gsap/Flip"
 
+import { Loader2 } from "lucide-react"
+
 import { CommandPalette } from "@/components/command-palette"
 import { cn } from "@/lib/utils"
 import { DOT } from "@/lib/leads"
@@ -34,6 +36,8 @@ export default function Page() {
     contentRef,
     phone,
     view,
+    ready,
+    waiting,
     palette,
     setPalette,
     go,
@@ -62,7 +66,9 @@ export default function Page() {
 
           <div
             ref={contentRef}
-            className="grid min-h-0 min-w-0 flex-1 gap-2.5 overflow-y-auto overscroll-contain rounded-xl"
+            data-loading={!ready || undefined}
+            aria-busy={!ready || waiting}
+            className="relative grid min-h-0 min-w-0 flex-1 gap-2.5 overflow-y-auto overscroll-contain rounded-xl"
             style={{
               gridTemplateColumns: compact
                 ? "minmax(0,1fr)"
@@ -84,6 +90,16 @@ export default function Page() {
             {view === 2 && <FollowUpsView />}
 
             {view === 3 && <ReportsView />}
+
+            {waiting && (
+              <div
+                role="status"
+                className="pointer-events-none absolute inset-0 grid place-items-center"
+              >
+                <Loader2 className="size-8 animate-spin text-highlight" />
+                <span className="sr-only">Loading</span>
+              </div>
+            )}
           </div>
         </div>
 
