@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteCoreLoginData, DeleteCoreLoginErrors, DeleteCoreLoginResponses, GetApiFollowUpsOverdueData, GetApiFollowUpsOverdueErrors, GetApiFollowUpsOverdueResponses, GetApiFollowUpsTodayData, GetApiFollowUpsTodayErrors, GetApiFollowUpsTodayResponses, GetApiFollowUpsUpcomingData, GetApiFollowUpsUpcomingErrors, GetApiFollowUpsUpcomingResponses, GetApiLeadData, GetApiLeadErrors, GetApiLeadResponses, GetApiLeadsData, GetApiLeadsDiscussionsData, GetApiLeadsDiscussionsErrors, GetApiLeadsDiscussionsResponses, GetApiLeadsErrors, GetApiLeadsResponses, GetApiStatsDashboardData, GetApiStatsDashboardErrors, GetApiStatsDashboardResponses, GetApiStatsLeadsData, GetApiStatsLeadsErrors, GetApiStatsLeadsResponses, GetApiStatsReportsData, GetApiStatsReportsErrors, GetApiStatsReportsResponses, GetCoreCsrfData, GetCoreCsrfErrors, GetCoreCsrfResponses, GetCoreLoginData, GetCoreLoginErrors, GetCoreLoginResponses, PostApiLeadsData, PostApiLeadsDiscussionsData, PostApiLeadsDiscussionsErrors, PostApiLeadsDiscussionsResponses, PostApiLeadsErrors, PostApiLeadsResponses, PostCoreLoginData, PostCoreLoginErrors, PostCoreLoginResponses, PostCoreRegisterData, PostCoreRegisterErrors, PostCoreRegisterResponses, PutApiLeadData, PutApiLeadErrors, PutApiLeadResponses } from './types.gen';
+import type { DeleteCoreLoginData, DeleteCoreLoginErrors, DeleteCoreLoginResponses, DeleteNotificationDeviceData, DeleteNotificationDeviceErrors, DeleteNotificationDeviceResponses, GetApiFollowUpsOverdueData, GetApiFollowUpsOverdueErrors, GetApiFollowUpsOverdueResponses, GetApiFollowUpsTodayData, GetApiFollowUpsTodayErrors, GetApiFollowUpsTodayResponses, GetApiFollowUpsUpcomingData, GetApiFollowUpsUpcomingErrors, GetApiFollowUpsUpcomingResponses, GetApiLeadData, GetApiLeadErrors, GetApiLeadResponses, GetApiLeadsData, GetApiLeadsDiscussionsData, GetApiLeadsDiscussionsErrors, GetApiLeadsDiscussionsResponses, GetApiLeadsErrors, GetApiLeadsResponses, GetApiStatsDashboardData, GetApiStatsDashboardErrors, GetApiStatsDashboardResponses, GetApiStatsLeadsData, GetApiStatsLeadsErrors, GetApiStatsLeadsResponses, GetApiStatsReportsData, GetApiStatsReportsErrors, GetApiStatsReportsResponses, GetCoreCsrfData, GetCoreCsrfErrors, GetCoreCsrfResponses, GetCoreLoginData, GetCoreLoginErrors, GetCoreLoginResponses, GetNotificationsData, GetNotificationsErrors, GetNotificationsResponses, PostApiLeadsData, PostApiLeadsDiscussionsData, PostApiLeadsDiscussionsErrors, PostApiLeadsDiscussionsResponses, PostApiLeadsErrors, PostApiLeadsResponses, PostCoreLoginData, PostCoreLoginErrors, PostCoreLoginResponses, PostCoreRegisterData, PostCoreRegisterErrors, PostCoreRegisterResponses, PutApiLeadData, PutApiLeadErrors, PutApiLeadResponses, PutNotificationDeviceData, PutNotificationDeviceErrors, PutNotificationDeviceResponses, PutNotificationReadData, PutNotificationReadErrors, PutNotificationReadResponses, PutNotificationsReadAllData, PutNotificationsReadAllErrors, PutNotificationsReadAllResponses, RunNotificationsData, RunNotificationsErrors, RunNotificationsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -146,6 +146,76 @@ export const postApiLeadsDiscussions = <ThrowOnError extends boolean = false>(op
         ...options.headers
     }
 });
+
+/**
+ * The signed-in user's inbox, newest first, with `unread`: how many are not read yet.
+ */
+export const getNotifications = <ThrowOnError extends boolean = false>(options?: Options<GetNotificationsData, ThrowOnError>): RequestResult<GetNotificationsResponses, GetNotificationsErrors, ThrowOnError> => (options?.client ?? client).get<GetNotificationsResponses, GetNotificationsErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'sessionid',
+            type: 'apiKey'
+        }],
+    url: '/api/notifications/',
+    ...options
+});
+
+export const putNotificationRead = <ThrowOnError extends boolean = false>(options: Options<PutNotificationReadData, ThrowOnError>): RequestResult<PutNotificationReadResponses, PutNotificationReadErrors, ThrowOnError> => (options.client ?? client).put<PutNotificationReadResponses, PutNotificationReadErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'sessionid',
+            type: 'apiKey'
+        }],
+    url: '/api/notifications/{id}/read/',
+    ...options
+});
+
+/**
+ * Register this phone's or browser's FCM token for the signed-in user (PUT again whenever it changes; the
+ * token moves to whoever signed in last). DELETE it at sign-out so the device stops getting this user's pushes.
+ */
+export const deleteNotificationDevice = <ThrowOnError extends boolean = false>(options?: Options<DeleteNotificationDeviceData, ThrowOnError>): RequestResult<DeleteNotificationDeviceResponses, DeleteNotificationDeviceErrors, ThrowOnError> => (options?.client ?? client).delete<DeleteNotificationDeviceResponses, DeleteNotificationDeviceErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'sessionid',
+            type: 'apiKey'
+        }],
+    url: '/api/notifications/devices/',
+    ...options
+});
+
+/**
+ * Register this phone's or browser's FCM token for the signed-in user (PUT again whenever it changes; the
+ * token moves to whoever signed in last). DELETE it at sign-out so the device stops getting this user's pushes.
+ */
+export const putNotificationDevice = <ThrowOnError extends boolean = false>(options: Options<PutNotificationDeviceData, ThrowOnError>): RequestResult<PutNotificationDeviceResponses, PutNotificationDeviceErrors, ThrowOnError> => (options.client ?? client).put<PutNotificationDeviceResponses, PutNotificationDeviceErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'sessionid',
+            type: 'apiKey'
+        }],
+    url: '/api/notifications/devices/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const putNotificationsReadAll = <ThrowOnError extends boolean = false>(options?: Options<PutNotificationsReadAllData, ThrowOnError>): RequestResult<PutNotificationsReadAllResponses, PutNotificationsReadAllErrors, ThrowOnError> => (options?.client ?? client).put<PutNotificationsReadAllResponses, PutNotificationsReadAllErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'sessionid',
+            type: 'apiKey'
+        }],
+    url: '/api/notifications/read-all/',
+    ...options
+});
+
+/**
+ * Called by the cron Worker with the X-Cron-Secret header; creates and pushes what is due now.
+ */
+export const runNotifications = <ThrowOnError extends boolean = false>(options?: Options<RunNotificationsData, ThrowOnError>): RequestResult<RunNotificationsResponses, RunNotificationsErrors, ThrowOnError> => (options?.client ?? client).post<RunNotificationsResponses, RunNotificationsErrors, ThrowOnError>({ url: '/api/notifications/run/', ...options });
 
 /**
  * Figures for the Dashboard tab.

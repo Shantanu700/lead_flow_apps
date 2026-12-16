@@ -14,6 +14,7 @@ import { useThemeToggle } from "@/components/theme-provider"
 import {
   deleteCoreLogin,
   getApiFollowUpsOverdue,
+  getApiLead,
   getApiFollowUpsToday,
   getApiFollowUpsUpcoming,
   getApiStatsDashboard,
@@ -34,6 +35,8 @@ import { useOverdueCard } from "@/hooks/use-overdue-card"
 import { useLeadList } from "@/hooks/use-lead-list"
 import { useLeadSheet } from "@/hooks/use-lead-sheet"
 import { useLeadDialog } from "@/hooks/use-lead-dialog"
+import { useInbox } from "@/hooks/use-inbox"
+import { disablePush } from "@/lib/push"
 
 // The open tab lives in the URL (?tab=leads), so a refresh, a shared link or
 // Back lands on it. Dashboard, the default, has no param.
@@ -50,6 +53,7 @@ export function useDashboard() {
   const urlTab = tabOf(useSearchParams().get("tab"))
 
   async function logOut() {
+    await disablePush()
     const { error } = await deleteCoreLogin().catch(() => ({
       error: true as const,
     }))
@@ -194,23 +198,6 @@ export function useDashboard() {
 
   const { odDir, ...overdueCard } = useOverdueCard({ overdue, contextSafe })
 
-  const pending = [...overdue, ...today.filter((l) => !l.follow_up_done_at)]
-  // List, filter, period, overdue-card and bell animations.
-  useDashboardMotion({
-    contentRef,
-    odRef: overdueCard.odRef,
-    period,
-    list,
-    filter,
-    od: overdueCard.od,
-    pendingCount: pending.length,
-    rollTexts,
-    chipFromRef: chipFrom,
-    rollOnListRef: rollOnList,
-    odDirRef: odDir,
-    rowsStateRef: rowsState,
-  })
-
   // ⌘K / Ctrl+K opens the palette from anywhere on the dashboard.
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -297,6 +284,35 @@ export function useDashboard() {
     captureRows,
   })
 
+  // A notification's target: a lead (fetched, as it may be in no loaded list)
+  // or a tab such as /follow-ups.
+  const openTarget = (target: string) => {
+    const lead = /^\/lead\/(\d+)$/.exec(target)
+    if (lead) {
+      const id = Number(lead[1])
+      got(getApiLead({ path: { id } }), (l) => leadSheet.openLead(id, l)).catch(
+        toastFailure
+      )
+    } else go(tabOf(target.replace(/^\//, "")))
+  }
+  const inbox = useInbox({ ready, openTarget })
+
+  // List, filter, period, overdue-card and bell animations.
+  useDashboardMotion({
+    contentRef,
+    odRef: overdueCard.odRef,
+    period,
+    list,
+    filter,
+    od: overdueCard.od,
+    unread: inbox.unread,
+    rollTexts,
+    chipFromRef: chipFrom,
+    rollOnListRef: rollOnList,
+    odDirRef: odDir,
+    rowsStateRef: rowsState,
+  })
+
   const leadDialog = useLeadDialog({
     save,
     merge,
@@ -336,6 +352,7 @@ export function useDashboard() {
   return {
     user,
     logOut,
+    inbox,
     toggleTheme,
     contentRef,
     ...layout,
@@ -359,7 +376,6 @@ export function useDashboard() {
     load,
     refresh,
     go,
-    pending,
     todayShort,
     fuLeft,
     countOf,

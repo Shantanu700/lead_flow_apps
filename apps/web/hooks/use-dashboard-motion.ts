@@ -18,7 +18,7 @@ export function useDashboardMotion({
   list,
   filter,
   od,
-  pendingCount,
+  unread,
   rollTexts,
   chipFromRef,
   rollOnListRef,
@@ -31,7 +31,7 @@ export function useDashboardMotion({
   list: PaginatedLead
   filter: "All" | Status
   od: number
-  pendingCount: number
+  unread: number
   rollTexts: () => void
   chipFromRef: React.RefObject<DOMRect | null>
   rollOnListRef: React.RefObject<boolean>
@@ -159,14 +159,14 @@ export function useDashboardMotion({
   useGSAP(
     () => {
       const was = bellCount.current
-      bellCount.current = pendingCount
-      if (was === null || was === pendingCount || reduceMotion()) return
+      bellCount.current = unread
+      if (was === null || was === unread || reduceMotion()) return
       gsap.fromTo(
         "[data-bell-badge]",
         { scale: 0.6 },
         { scale: 1, duration: 0.25, ease: "power3.out", clearProps: "scale" }
       )
     },
-    { scope: contentRef, dependencies: [pendingCount] }
+    { scope: contentRef, dependencies: [unread] }
   )
 }

@@ -24,12 +24,11 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import type {} from "@/src/client/types.gen"
 import { cn } from "@/lib/utils"
-import { hhmm, overdueNote } from "@/lib/format"
+import { ago } from "@/lib/format"
 import { PERIODS } from "@/lib/leads"
 import { RoundButton } from "@/components/dashboard/buttons"
 import { ic, sm } from "@/components/dashboard/icons"
@@ -121,11 +120,9 @@ export function ThemeButton() {
   )
 }
 
-// Bell: how many follow-ups need you (overdue + still to do today); the
-// menu lists them, and an item opens that lead.
+// Bell: the notifications inbox; its badge counts unread ones.
 export function BellButton() {
-  const { phone, view, today, overdue, go, pending, btnSize, openLead } =
-    useDash()
+  const { phone, btnSize, inbox } = useDash()
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -133,8 +130,8 @@ export function BellButton() {
           <RoundButton
             data-flip-id="btn-bell"
             title={
-              pending.length
-                ? `${pending.length} follow-up${pending.length === 1 ? "" : "s"} need you`
+              inbox.unread
+                ? `${inbox.unread} unread notification${inbox.unread === 1 ? "" : "s"}`
                 : "Notifications"
             }
             className={cn(
@@ -145,7 +142,7 @@ export function BellButton() {
         }
       >
         <Bell {...ic} />
-        {pending.length > 0 && (
+        {inbox.unread > 0 && (
           <span
             data-bell-badge
             className={cn(
@@ -153,61 +150,56 @@ export function BellButton() {
               phone ? "top-1.5 right-1.5" : "top-3 right-3"
             )}
           >
-            {pending.length > 9 ? "9+" : pending.length}
+            {inbox.unread > 9 ? "9+" : inbox.unread}
           </span>
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-80">
-        {pending.length === 0 && (
-          <div className="px-3 py-4 text-sm text-muted-foreground">
-            You&apos;re all caught up.
-          </div>
-        )}
-        {overdue.length > 0 && (
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Overdue</DropdownMenuLabel>
-            {overdue.map((l) => (
-              <DropdownMenuItem key={l.id} onClick={() => openLead(l.id)}>
-                <span className="size-2 flex-none rounded-full bg-highlight" />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+          {inbox.rows.length === 0 && (
+            <div className="px-2 pb-2 text-sm text-muted-foreground">
+              Nothing yet.
+            </div>
+          )}
+          <div className="max-h-80 overflow-y-auto">
+            {inbox.rows.map((n) => (
+              <DropdownMenuItem
+                key={n.id}
+                onClick={() => inbox.open(n)}
+                className="items-start"
+              >
+                <span
+                  className={cn(
+                    "mt-1.5 size-2 flex-none rounded-full",
+                    n.read_at ? "bg-transparent" : "bg-highlight"
+                  )}
+                />
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="truncate">{l.name}</span>
-                  <span className="truncate text-xs font-normal text-muted-foreground">
-                    {overdueNote(l)}
+                  <span className={cn("truncate", !n.read_at && "font-medium")}>
+                    {n.title}
                   </span>
+                  <span className="truncate text-xs font-normal text-muted-foreground">
+                    {n.body}
+                  </span>
+                </span>
+                <span className="flex-none text-xs text-muted-foreground">
+                  {ago(n.created_at)}
                 </span>
               </DropdownMenuItem>
             ))}
-          </DropdownMenuGroup>
-        )}
-        {today.some((l) => !l.follow_up_done_at) && (
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>Today</DropdownMenuLabel>
-            {today
-              .filter((l) => !l.follow_up_done_at)
-              .map((l) => (
-                <DropdownMenuItem key={l.id} onClick={() => openLead(l.id)}>
-                  <span className="w-11 flex-none text-xs text-muted-foreground tabular-nums">
-                    {hhmm(l.next_follow_up_at)}
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate">{l.name}</span>
-                    <span className="truncate text-xs font-normal text-muted-foreground">
-                      {l.last_note?.note ?? l.company}
-                    </span>
-                  </span>
-                </DropdownMenuItem>
-              ))}
-          </DropdownMenuGroup>
-        )}
-        {view !== 2 && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => go(2)}>
-              Open Follow-ups
-              <ArrowRight {...sm} className="ml-auto" />
+          </div>
+          {inbox.unread > 0 && (
+            <DropdownMenuItem onClick={inbox.markAllRead}>
+              Mark all as read
             </DropdownMenuItem>
-          </>
-        )}
+          )}
+          {inbox.push === "ask" && (
+            <DropdownMenuItem onClick={inbox.enable}>
+              Turn on notifications
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )
