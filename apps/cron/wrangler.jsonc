@@ -6,5 +6,5 @@
   "workers_dev": false,
   // UTC: 02:00-15:45, which is 7:30 am to 9:15 pm India time.
   "triggers": { "crons": ["*/15 2-15 * * *"] },
-  "vars": { "API_URL": "https://leadflow-api-rbtz.onrender.com" },
+  "vars": { "API_URL": "https://leadflow-api.playernotk.me" },
 }

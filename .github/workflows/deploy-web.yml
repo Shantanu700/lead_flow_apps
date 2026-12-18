@@ -26,7 +26,7 @@ jobs:
         working-directory: apps/web
         env:
           # The Worker proxies /api and /core to Django here (next.config.ts); without it the site has no API.
-          BACKEND_URL: https://leadflow-api-rbtz.onrender.com
+          BACKEND_URL: https://leadflow-api.playernotk.me
           # Push notifications (lib/push.ts): Firebase's public web config, from the repo's Actions variables.
           # Unset, the site still works, with the inbox but no browser pushes.
           NEXT_PUBLIC_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
